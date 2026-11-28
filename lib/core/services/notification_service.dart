@@ -1,5 +1,4 @@
 import 'notification_payload.dart';
-import 'reminder_plan.dart';
 
 export 'notification_payload.dart';
 export 'reminder_plan.dart';
@@ -28,7 +27,7 @@ class LockScreenContent {
 }
 
 /// Reminders and the lock screen notification. The Android implementation is
-/// `LocalNotificationService`; tests use [NoopNotificationService].
+/// `LocalNotificationService` handles platform delivery.
 abstract class NotificationService {
   /// Prepares the plugin. [onOpen] runs when the user taps a notification
   /// while the app is alive; [onDataChanged] when a notification action
@@ -116,44 +115,12 @@ abstract class NotificationService {
   Future<void> hideQuickNoteNotification();
 }
 
-/// Does nothing but remember what it was asked to do.
-class NoopNotificationService
-    implements NotificationService, ReminderContextConsumer {
-  ReminderContext _context = ReminderContext();
-  @override
-  void updateReminderContext(ReminderContext context) => _context = context;
-  final Map<String, NotificationTarget> pendingSnoozes = {};
-  NoopNotificationService({this.permissionGranted = true});
+/// Disables delivery on web and in the wallpaper renderer. The renderer
+/// leaves notification settings alone by keeping the default permission.
+class NoopNotificationService implements NotificationService {
+  const NoopNotificationService({this.permissionGranted = true});
 
-  bool permissionGranted;
-  int permissionRequests = 0;
-  int syncCount = 0;
-  List<String> scheduled = [];
-  LockScreenContent? lockScreen;
-  final List<Task> shownReminders = [];
-  final List<String> snoozed = [];
-  final Map<String, Duration> snoozeDelays = {};
-
-  @override
-  Future<void> snoozeHabit(
-    Habit habit,
-    Duration delay, {
-    DateTime? occurrenceDay,
-  }) async {
-    snoozed.add(habit.id);
-    snoozeDelays[habit.id] = delay;
-    final target = NotificationTarget(
-      NotificationTarget.habit,
-      habit.id,
-      snoozed: true,
-      occurrenceDate: occurrenceDay,
-    );
-    pendingSnoozes[reminderKeyFor(target)] = target;
-  }
-
-  // Quick Note notification tracking
-  String? quickNoteText;
-  bool quickNoteHidden = false;
+  final bool permissionGranted;
 
   @override
   Future<void> init({
@@ -162,46 +129,13 @@ class NoopNotificationService
   }) async {}
 
   @override
-  Future<void> snoozeTask(Task task, Duration delay) async {
-    snoozed.add(task.id);
-    snoozeDelays[task.id] = delay;
-    pendingSnoozes['task:${task.id}'] = NotificationTarget(
-      NotificationTarget.task,
-      task.id,
-      snoozed: true,
-    );
-  }
-
-  @override
-  Future<void> snoozeEvent(
-    CalendarEvent event,
-    Duration delay, {
-    int? reminderLead,
-  }) async {
-    snoozed.add(event.id);
-    snoozeDelays[event.id] = delay;
-    final target = NotificationTarget(
-      NotificationTarget.event,
-      event.id,
-      snoozed: true,
-      reminderLead: reminderLead,
-      occurrenceDate: event.originalOccurrenceDate ?? event.startTime,
-      occurrenceStart: event.startTime,
-    );
-    pendingSnoozes[reminderKeyFor(target)] = target;
-  }
-
-  @override
   Future<NotificationTarget?> launchTarget() async => null;
 
   @override
   Future<bool> hasPermission() async => permissionGranted;
 
   @override
-  Future<bool> requestPermission() async {
-    permissionRequests++;
-    return permissionGranted;
-  }
+  Future<bool> requestPermission() async => permissionGranted;
 
   @override
   Future<void> syncReminders({
@@ -209,77 +143,52 @@ class NoopNotificationService
     required List<CalendarEvent> events,
     required DateTime now,
     List<Habit> habits = const [],
-  }) async {
-    syncCount++;
-    final plan = buildReminderPlan(
-      tasks: tasks,
-      events: events,
-      habits: habits,
-      now: now,
-      context: _context,
-    );
-    pendingSnoozes.removeWhere(
-      (_, target) => !reminderTargetIsValid(
-        target,
-        tasks: tasks,
-        events: events,
-        habits: habits,
-        now: now,
-        context: _context,
-      ),
-    );
-    scheduled = [
-      for (final entry in plan)
-        if (!pendingSnoozes.values.any(
-          (target) => reminderKeyFor(target) == entry.reminderKey,
-        ))
-          entry.target.id,
-      for (final target in pendingSnoozes.values) target.id,
-    ];
-  }
+  }) async {}
 
   @override
-  Future<void> cancelReminders() async {
-    scheduled = [];
-    pendingSnoozes.clear();
-  }
+  Future<void> cancelReminders() async {}
 
   @override
-  Future<DateTime?> scheduleForEvent(CalendarEvent event) async =>
-      eventReminderTime(event, DateTime.now());
+  Future<DateTime?> scheduleForEvent(CalendarEvent event) async => null;
 
   @override
-  Future<DateTime?> scheduleForTask(Task task) async =>
-      taskReminderTime(task, DateTime.now());
+  Future<DateTime?> scheduleForTask(Task task) async => null;
 
   @override
-  Future<DateTime?> scheduleForHabit(Habit habit) async =>
-      habitReminderTime(habit, DateTime.now());
+  Future<DateTime?> scheduleForHabit(Habit habit) async => null;
 
   @override
-  Future<void> cancel(String sourceType, String sourceId) async {
-    scheduled.removeWhere((id) => id == sourceId);
-    pendingSnoozes.removeWhere(
-      (_, target) => target.type == sourceType && target.id == sourceId,
-    );
-  }
+  Future<void> cancel(String sourceType, String sourceId) async {}
 
   @override
-  Future<void> showTaskReminder(Task task) async => shownReminders.add(task);
+  Future<void> showTaskReminder(Task task) async {}
 
   @override
-  Future<void> showLockScreen(LockScreenContent content) async =>
-      lockScreen = content;
+  Future<void> snoozeTask(Task task, Duration delay) async {}
 
   @override
-  Future<void> hideLockScreen() async => lockScreen = null;
+  Future<void> snoozeEvent(
+    CalendarEvent event,
+    Duration delay, {
+    int? reminderLead,
+  }) async {}
 
   @override
-  Future<void> showQuickNoteNotification(String text) async {
-    quickNoteText = text;
-    quickNoteHidden = false;
-  }
+  Future<void> snoozeHabit(
+    Habit habit,
+    Duration delay, {
+    DateTime? occurrenceDay,
+  }) async {}
 
   @override
-  Future<void> hideQuickNoteNotification() async => quickNoteHidden = true;
+  Future<void> showLockScreen(LockScreenContent content) async {}
+
+  @override
+  Future<void> hideLockScreen() async {}
+
+  @override
+  Future<void> showQuickNoteNotification(String text) async {}
+
+  @override
+  Future<void> hideQuickNoteNotification() async {}
 }
