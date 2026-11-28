@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -418,6 +420,14 @@ class LockScheduleCard extends StatelessWidget {
     final app = AppScope.of(context);
     final events = app.visibleCalendarEventsOn(app.today);
     final start = app.weekStartOf(app.today);
+    final hideDetails = app.settings.lockScreenHideDetails;
+    final days = [
+      for (var i = 0; i < 7; i++)
+        DateTime(start.year, start.month, start.day + i),
+    ];
+    final weekEvents = [
+      for (final day in days) app.visibleCalendarEventsOn(day),
+    ];
     final tasks = app.tasks
         .dueOn(app.today)
         .where((t) => !t.completed)
@@ -427,73 +437,144 @@ class LockScheduleCard extends StatelessWidget {
         final height = constraints.hasBoundedHeight
             ? constraints.maxHeight
             : 420.0;
-        final scale = MediaQuery.textScalerOf(context).scale(10) / 10;
-        final weekHeight = (height - 6).clamp(0.0, double.infinity) * 0.42;
-        final detailsHeight =
-            (height - 6).clamp(0.0, double.infinity) - weekHeight;
-        final weekRows = ((weekHeight - 40 * scale - 14) / (9 * scale + 7))
+        const padding = EdgeInsets.symmetric(horizontal: 8, vertical: 5);
+        const weekdayGap = 2.0;
+        const datePadding = 3.0;
+        const detailIconSize = 15.0;
+        const eventBarHeight = 16.0;
+        const detailRowGap = 4.0;
+        final gap = math.min(6.0, height);
+        final available = height - gap;
+        // AppCard includes one pixel of border on each edge.
+        final cardInsets = padding.vertical + 2;
+        final scaler = MediaQuery.textScalerOf(context);
+        double lineHeight(double size) =>
+            (scaler.scale(size) * AppText.s(size).height!).ceilToDouble();
+
+        final weekHeader =
+            cardInsets +
+            lineHeight(8) +
+            weekdayGap +
+            lineHeight(10) +
+            2 * datePadding;
+        final hasWeekEvents = weekEvents.any((items) => items.isNotEmpty);
+        final weekMinimum =
+            weekHeader +
+            (hideDetails || hasWeekEvents
+                ? lineHeight(hideDetails ? 8 : 7)
+                : 0);
+        final totalDetails = events.length + tasks.length;
+        final detailsHeader =
+            cardInsets + math.max(detailIconSize, lineHeight(12.5));
+        final detailRowHeight =
+            detailRowGap + math.max(eventBarHeight, lineHeight(11.5));
+        final detailsMinimum =
+            detailsHeader +
+            switch (hideDetails) {
+              true => detailRowGap + lineHeight(11.5),
+              false when totalDetails == 0 => detailRowGap + lineHeight(9),
+              false
+                  when available >=
+                      weekMinimum + detailsHeader + detailRowHeight =>
+                detailRowHeight,
+              _ => 0.0,
+            };
+
+        // Reserve room for the date rows before splitting the remaining space.
+        final minimum = weekMinimum + detailsMinimum;
+        final extra = math.max(0.0, available - minimum);
+        final weekHeight =
+            weekMinimum * math.min(1.0, available / minimum) + extra * 0.42;
+        final detailsHeight = available - weekHeight;
+        final weekRows = ((weekHeight - weekHeader) / (lineHeight(7) + 7))
             .floor()
             .clamp(0, 3);
-        final totalDetails = events.length + tasks.length;
-        final detailRows =
-            ((detailsHeight - 16 - 23 * scale) / (14 * scale + 6))
-                .floor()
-                .clamp(0, totalDetails);
-        final shown = totalDetails > detailRows
-            ? (detailRows - 1).clamp(0, detailRows)
-            : detailRows;
+        final shown = ((detailsHeight - detailsHeader) / detailRowHeight)
+            .floor()
+            .clamp(0, totalDetails);
         final shownEvents = events.take(shown).toList();
         final shownTasks = tasks.take(shown - shownEvents.length);
+
+        Widget fitCard(double height, Widget content) => SizedBox(
+          height: height,
+          child: _LockCard(
+            padding: padding,
+            child: LayoutBuilder(
+              builder: (context, inner) => FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.topCenter,
+                child: SizedBox(
+                  width: math.max(96.0, inner.maxWidth),
+                  child: content,
+                ),
+              ),
+            ),
+          ),
+        );
+
         final sections = <Widget>[
-          _LockCard(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-            child: Row(
+          fitCard(
+            weekHeight,
+            Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 for (var i = 0; i < 7; i++)
                   Expanded(
                     child: Builder(
                       builder: (context) {
-                        final day = DateTime(
-                          start.year,
-                          start.month,
-                          start.day + i,
-                        );
-                        final dayEvents = app.visibleCalendarEventsOn(day);
+                        final day = days[i];
+                        final dayEvents = weekEvents[i];
                         final today = sameDay(day, app.today);
                         return Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 2),
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Text(
-                                weekdayLetters[day.weekday - 1],
-                                style: AppText.s(8, color: AppColors.muted),
-                              ),
-                              const SizedBox(height: 4),
-                              Container(
-                                padding: const EdgeInsets.all(4),
-                                decoration: BoxDecoration(
-                                  color: today
-                                      ? AppColors.primary
-                                      : Colors.transparent,
-                                  shape: BoxShape.circle,
-                                ),
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
                                 child: Text(
-                                  '${day.day}',
-                                  style: AppText.s(
-                                    10,
+                                  weekdayLetters[day.weekday - 1],
+                                  style: AppText.s(8, color: AppColors.muted),
+                                ),
+                              ),
+                              const SizedBox(height: weekdayGap),
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 4,
+                                    vertical: datePadding,
+                                  ),
+                                  decoration: BoxDecoration(
                                     color: today
-                                        ? AppColors.surface
-                                        : AppColors.text,
-                                    weight: FontWeight.w700,
+                                        ? AppColors.primary
+                                        : Colors.transparent,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Text(
+                                    '${day.day}',
+                                    style: AppText.s(
+                                      10,
+                                      color: today
+                                          ? AppColors.surface
+                                          : AppColors.text,
+                                      weight: FontWeight.w700,
+                                    ),
                                   ),
                                 ),
                               ),
-                              if (app.settings.lockScreenHideDetails)
-                                Text('${dayEvents.length}', style: AppText.s(8))
+                              if (hideDetails)
+                                Text(
+                                  '${dayEvents.length}',
+                                  maxLines: 1,
+                                  style: AppText.s(8),
+                                )
                               else if (weekRows == 0 && dayEvents.isNotEmpty)
-                                Text('+${dayEvents.length}', style: AppText.s(7))
+                                Text(
+                                  '+${dayEvents.length}',
+                                  maxLines: 1,
+                                  style: AppText.s(7),
+                                )
                               else ...[
                                 for (final event in dayEvents.take(
                                   dayEvents.length > weekRows && weekRows > 0
@@ -523,6 +604,7 @@ class LockScheduleCard extends StatelessWidget {
                                 if (dayEvents.length > weekRows && weekRows > 0)
                                   Text(
                                     '+${dayEvents.length - weekRows + 1}',
+                                    maxLines: 1,
                                     style: AppText.s(7),
                                   ),
                               ],
@@ -535,16 +617,17 @@ class LockScheduleCard extends StatelessWidget {
               ],
             ),
           ),
-          _LockCard(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-            child: Column(
+          fitCard(
+            detailsHeight,
+            Column(
+              mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
                   children: [
                     Icon(
                       LucideIcons.calendarDays,
-                      size: 15,
+                      size: detailIconSize,
                       color: AppColors.primary,
                     ),
                     const SizedBox(width: 8),
@@ -556,19 +639,17 @@ class LockScheduleCard extends StatelessWidget {
                         style: AppText.s(12.5, weight: FontWeight.w700),
                       ),
                     ),
-                    if (!app.settings.lockScreenHideDetails &&
-                        totalDetails > shown)
+                    if (!hideDetails && totalDetails > shown)
                       Text(
                         '+${totalDetails - shown}',
                         style: AppText.s(9, color: AppColors.muted),
                       ),
                   ],
                 ),
-                const SizedBox(height: 4),
                 // AC-38: Hide details shows counts only.
-                if (app.settings.lockScreenHideDetails)
+                if (hideDetails)
                   Padding(
-                    padding: const EdgeInsets.only(top: 10),
+                    padding: const EdgeInsets.only(top: detailRowGap),
                     child: Text(
                       trf(
                         events.length == 1
@@ -576,15 +657,22 @@ class LockScheduleCard extends StatelessWidget {
                             : '{n} events today',
                         {'n': events.length},
                       ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: AppText.s(11.5, weight: FontWeight.w600),
                     ),
                   )
-                else if (totalDetails == 0 && detailsHeight >= 42)
-                  Text(
-                    tr('Nothing scheduled today'),
-                    style: AppText.s(9, color: AppColors.muted),
+                else if (totalDetails == 0)
+                  Padding(
+                    padding: const EdgeInsets.only(top: detailRowGap),
+                    child: Text(
+                      tr('Nothing scheduled today'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppText.s(9, color: AppColors.muted),
+                    ),
                   ),
-                if (!app.settings.lockScreenHideDetails)
+                if (!hideDetails)
                   for (final event in shownEvents)
                     GestureDetector(
                       behavior: HitTestBehavior.opaque,
@@ -592,19 +680,21 @@ class LockScheduleCard extends StatelessWidget {
                           ? null
                           : () => actions.onOpenEvent!(event),
                       child: Padding(
-                        padding: const EdgeInsets.only(top: 4),
+                        padding: const EdgeInsets.only(top: detailRowGap),
                         child: Row(
                           children: [
                             SizedBox(
                               width: 47,
                               child: Text(
                                 event.startLabel,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                                 style: AppText.s(9.5, color: AppColors.muted),
                               ),
                             ),
                             Container(
                               width: 4,
-                              height: 24,
+                              height: eventBarHeight,
                               decoration: BoxDecoration(
                                 color: AppColors.accentSurface(
                                   event.colorIndex,
@@ -625,10 +715,10 @@ class LockScheduleCard extends StatelessWidget {
                         ),
                       ),
                     ),
-                if (!app.settings.lockScreenHideDetails)
+                if (!hideDetails)
                   for (final task in shownTasks)
                     Padding(
-                      padding: const EdgeInsets.only(top: 4),
+                      padding: const EdgeInsets.only(top: detailRowGap),
                       child: Row(
                         children: [
                           Icon(
@@ -652,24 +742,13 @@ class LockScheduleCard extends StatelessWidget {
             ),
           ),
         ];
-        Widget boundedCard(double available, Widget child) => SizedBox(
-          height: available,
-          child: ClipRect(
-            child: OverflowBox(
-              alignment: Alignment.topCenter,
-              minHeight: 0,
-              maxHeight: double.infinity,
-              child: child,
-            ),
-          ),
-        );
         return Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            boundedCard(weekHeight, sections[0]),
-            SizedBox(height: height >= 6 ? 6 : height),
-            boundedCard(detailsHeight, sections[1]),
+            sections[0],
+            SizedBox(height: gap),
+            sections[1],
           ],
         );
       },
