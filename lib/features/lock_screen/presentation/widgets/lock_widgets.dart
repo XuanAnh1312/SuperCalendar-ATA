@@ -457,17 +457,24 @@ class LockScheduleCard extends StatelessWidget {
             weekdayGap +
             lineHeight(10) +
             2 * datePadding;
-        final hasWeekEvents = weekEvents.any((items) => items.isNotEmpty);
+        final busiestDay = weekEvents.fold(
+          0,
+          (count, items) => math.max(count, items.length),
+        );
         final weekMinimum =
             weekHeader +
-            (hideDetails || hasWeekEvents
+            (hideDetails || busiestDay > 0
                 ? lineHeight(hideDetails ? 8 : 7)
                 : 0);
         final totalDetails = events.length + tasks.length;
         final detailsHeader =
             cardInsets + math.max(detailIconSize, lineHeight(12.5));
-        final detailRowHeight =
+        final eventRowHeight =
             detailRowGap + math.max(eventBarHeight, lineHeight(11.5));
+        final taskRowHeight = detailRowGap + math.max(12.0, lineHeight(11));
+        final firstDetailRowHeight = events.isEmpty
+            ? taskRowHeight
+            : eventRowHeight;
         final detailsMinimum =
             detailsHeader +
             switch (hideDetails) {
@@ -475,25 +482,42 @@ class LockScheduleCard extends StatelessWidget {
               false when totalDetails == 0 => detailRowGap + lineHeight(9),
               false
                   when available >=
-                      weekMinimum + detailsHeader + detailRowHeight =>
-                detailRowHeight,
+                      weekMinimum + detailsHeader + firstDetailRowHeight =>
+                firstDetailRowHeight,
               _ => 0.0,
             };
 
         // Reserve room for the date rows before splitting the remaining space.
         final minimum = weekMinimum + detailsMinimum;
         final extra = math.max(0.0, available - minimum);
-        final weekHeight =
+        final weekBudget =
             weekMinimum * math.min(1.0, available / minimum) + extra * 0.42;
-        final detailsHeight = available - weekHeight;
-        final weekRows = ((weekHeight - weekHeader) / (lineHeight(7) + 7))
+        final weekRowHeight = lineHeight(7) + 7;
+        final weekRows = ((weekBudget - weekHeader) / weekRowHeight)
             .floor()
             .clamp(0, 3);
-        final shown = ((detailsHeight - detailsHeader) / detailRowHeight)
-            .floor()
-            .clamp(0, totalDetails);
-        final shownEvents = events.take(shown).toList();
-        final shownTasks = tasks.take(shown - shownEvents.length);
+        // Give any space the week does not use back to the detail card.
+        final weekContentHeight = hideDetails
+            ? weekMinimum
+            : math.max(
+                weekMinimum,
+                weekHeader + math.min(weekRows, busiestDay) * weekRowHeight,
+              );
+        final weekHeight = math.min(weekBudget, weekContentHeight);
+        final detailsHeight = available - weekHeight;
+        final detailRoom = detailsHeight - detailsHeader;
+        final eventCount = (detailRoom / eventRowHeight).floor().clamp(
+          0,
+          events.length,
+        );
+        final taskCount = eventCount == events.length
+            ? ((detailRoom - eventCount * eventRowHeight) / taskRowHeight)
+                  .floor()
+                  .clamp(0, tasks.length)
+            : 0;
+        final shown = eventCount + taskCount;
+        final shownEvents = events.take(eventCount);
+        final shownTasks = tasks.take(taskCount);
 
         Widget fitCard(double height, Widget content) => SizedBox(
           height: height,
