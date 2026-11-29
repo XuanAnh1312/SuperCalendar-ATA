@@ -855,6 +855,7 @@ const viStrings = <String, String>{
   'No more events this week': 'Không còn sự kiện trong tuần này',
   'Your upcoming events at a glance': 'Tổng quan sự kiện sắp tới',
   '{n} more to-dos': 'Còn {n} việc khác',
+  '{n} more events': 'Còn {n} sự kiện khác',
   'Hide personal details in previews and notifications. Update any wallpaper you already applied.': 'Ẩn chi tiết cá nhân trong bản xem trước và thông báo. Hãy cập nhật lại hình nền đã đặt.',
   'Planner backup': 'Sao lưu dữ liệu lịch',
   'Planner backup saved': 'Đã lưu bản sao dữ liệu lịch',

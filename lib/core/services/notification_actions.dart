@@ -72,6 +72,21 @@ Future<bool> handleNotificationAction({
         await notifications.cancel(NotificationTarget.task, task.id);
         changed = true;
       }
+    case NotificationActions.toggleTask:
+      // FR-19: tap a task row on the lock screen to toggle Done / not-done.
+      final task =
+          target?.type == NotificationTarget.lockScreen ||
+              target?.type == NotificationTarget.task
+          ? tasks.byId(target!.id)
+          : null;
+      if (task != null) {
+        tasks.toggle(task);
+        if (task.completed) {
+          // task was just completed: cancel its reminder.
+          await notifications.cancel(NotificationTarget.task, task.id);
+        }
+        changed = true;
+      }
     case NotificationActions.addTask:
       changed =
           tasks.add(
@@ -212,7 +227,8 @@ Future<void> _refreshNotifications(
     await notifications.showLockScreen(
       LockScreenContent(
         events: visibleEventsOn(events.on(today), account.settings),
-        tasks: tasks.pending(today),
+        // FR-19: include tasks completed today so they stay on the lock screen.
+        tasks: tasks.lockScreenTasks(today),
         day: today,
         hideDetails: account.settings.lockScreenHideDetails,
       ),

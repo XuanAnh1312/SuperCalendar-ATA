@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  A single task row inside the lock screen notification.
+  The whole row (min 40 dp tall) carries the PendingIntent, so tapping
+  anywhere on it toggles the task (FR-19, NFR-08).
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/lock_notif_task_row"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="40dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingTop="3dp"
+    android:paddingBottom="3dp">
+
+    <!-- ☐ / ☑ checkbox symbol -->
+    <TextView
+        android:id="@+id/lock_notif_task_check"
+        android:layout_width="24dp"
+        android:layout_height="wrap_content"
+        android:textSize="16sp"
+        android:textColor="#CC000000"
+        android:gravity="center" />
+
+    <!-- Task title; strikethrough applied programmatically when completed -->
+    <TextView
+        android:id="@+id/lock_notif_task_text"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textSize="13sp"
+        android:textColor="#CC000000"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:paddingStart="4dp" />
+
+</LinearLayout>
