@@ -180,6 +180,18 @@ class TaskRepository extends Repository<Task> {
     ].take(limit).toList();
   }
 
+  /// Tasks for the lock screen notification with tappable rows (FR-19):
+  /// open tasks and tasks completed today, due-today first, then list order.
+  /// Completion does not change the order, so a ticked row stays in place
+  /// (struck through) until the end of the day.
+  List<Task> lockScreenTasks(DateTime day, {int limit = 5}) {
+    final shown = items.where((t) => !t.completed || sameDay(t.updatedAt, day));
+    return [
+      ...shown.where((t) => t.isDueOn(day)),
+      ...shown.where((t) => !t.isDueOn(day)),
+    ].take(limit).toList();
+  }
+
   /// Creates a task at the top of the list, due on [dueDate].
   /// [priority] is the user's default (Settings → Default priority);
   /// null keeps [Task.priorityMedium].
@@ -217,9 +229,29 @@ class TaskRepository extends Repository<Task> {
   void toggle(Task task) {
     if (task.completed) {
       setCompleted(task, false);
+      _removeNextOccurrence(task);
     } else {
       completeAndReschedule(task);
     }
+  }
+
+  /// Un-ticking a recurring task drops the open next occurrence that ticking
+  /// it created, so a tick and un-tick leaves no duplicate.
+  void _removeNextOccurrence(Task task) {
+    final next = nextOccurrence(task, completedOn: task.dueDate);
+    if (next == null) return;
+    final copy = items
+        .where(
+          (t) =>
+              !identical(t, task) &&
+              !t.completed &&
+              t.title == task.title &&
+              t.repeat == task.repeat &&
+              t.dueDate != null &&
+              sameDay(t.dueDate!, next),
+        )
+        .firstOrNull;
+    if (copy != null) delete(copy);
   }
 
   void setCompleted(Task task, bool completed) {
