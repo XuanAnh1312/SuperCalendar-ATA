@@ -56,6 +56,8 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         DailyWallpaper.register(this, flutterEngine.dartExecutor.binaryMessenger)
+        // Lock screen notification with tappable task rows (FR-19).
+        LockNotification.register(this, flutterEngine.dartExecutor.binaryMessenger)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL)
             .setMethodCallHandler { call, result ->
                 when (call.method) {

@@ -67,4 +67,6 @@ abstract final class NotificationActions {
   static const saveNote = 'save_note';
   static const openApp = 'open_app';
   static const schedule = 'schedule';
+  /// Lock screen: tap a task row to toggle its completed state (FR-19).
+  static const toggleTask = 'toggle_task';
 }

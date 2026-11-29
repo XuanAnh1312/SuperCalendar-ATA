@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Custom content view for the lock screen notification.
+  RemoteViews restrictions: only TextView, ImageView, ProgressBar, Button,
+  ImageButton, FrameLayout, LinearLayout, RelativeLayout, GridLayout,
+  ViewStub, AdapterViewFlipper, ListView, GridView, StackView, ViewFlipper
+  are allowed. Plain View and Space are NOT allowed.
+
+  The header keeps the date and the "{n} events · {n} to-dos" counts visible
+  when Hide details (AC-38) hides the event and task rows.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <TextView
+        android:id="@+id/lock_notif_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:ellipsize="end"
+        android:maxLines="1" />
+
+    <TextView
+        android:id="@+id/lock_notif_summary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp"
+        android:textSize="12sp"
+        android:ellipsize="end"
+        android:maxLines="1" />
+
+    <!-- Event rows (text only) -->
+    <LinearLayout
+        android:id="@+id/lock_notif_events"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+
+    <!-- Divider: 1dp TextView with background color, no text -->
+    <TextView
+        android:id="@+id/lock_notif_divider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="4dp"
+        android:background="#22000000"
+        android:text="" />
+
+    <!-- Task rows -->
+    <LinearLayout
+        android:id="@+id/lock_notif_tasks"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+
+</LinearLayout>

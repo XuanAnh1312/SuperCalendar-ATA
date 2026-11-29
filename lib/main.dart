@@ -1,4 +1,7 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_application/core/services/daily_wallpaper_renderer.dart';
 import 'package:flutter/foundation.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -10,6 +13,7 @@ import 'package:flutter_application/core/services/app_state.dart';
 import 'package:flutter_application/core/services/firebase_bootstrap.dart';
 import 'package:flutter_application/core/services/device_frame_service.dart';
 import 'package:flutter_application/core/services/local_notification_service.dart';
+import 'package:flutter_application/core/services/notification_actions.dart';
 import 'package:flutter_application/core/services/notification_service.dart';
 import 'package:flutter_application/core/services/system_calendar_service.dart';
 import 'package:flutter_application/features/auth/data/firebase_auth_repository.dart';
@@ -51,6 +55,46 @@ Future<void> _boot() async {
 /// Separate native background-engine entry point; retained in release AOT.
 @pragma('vm:entry-point')
 Future<void> dailyWallpaperMain() => runDailyWallpaperWorker();
+
+/// Entry point for LockTaskReceiver (Kotlin): handles toggle_task / add_task
+/// fired from the custom RemoteViews lock screen notification (FR-19).
+///
+/// Runs in a headless FlutterEngine. Receives action details over
+/// `supercalendar/lock_notification`, delegates to [handleNotificationAction],
+/// then sends `done` so Kotlin destroys the engine.
+@pragma('vm:entry-point')
+Future<void> lockScreenActionMain() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  DartPluginRegistrant.ensureInitialized();
+
+  const channel = MethodChannel('supercalendar/lock_notification');
+  final Map<Object?, Object?> request =
+      (await channel.invokeMethod<Map<Object?, Object?>>('request')) ?? {};
+
+  final actionId = request['actionId'] as String?;
+  final payload = request['payload'] as String?;
+  final input = request['input'] as String?;
+
+  final store = await SqliteDocumentStore.open();
+  final notifications = LocalNotificationService(store: store);
+
+  try {
+    final changed = await handleNotificationAction(
+      store: store,
+      notifications: notifications,
+      actionId: actionId,
+      payload: payload,
+      input: input,
+    );
+    if (changed) {
+      IsolateNameServer.lookupPortByName('supercalendar_data_changed')
+          ?.send(true);
+    }
+    debugPrint('LockTask action $actionId: changed=$changed');
+  } finally {
+    await channel.invokeMethod<void>('done');
+  }
+}
 
 /// Keep the native planner available even if sign-in initialization is slow
 /// or fails on a device without the relevant services.
