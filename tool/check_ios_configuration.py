@@ -18,7 +18,7 @@ assert info['GIDClientID'] == firebase['CLIENT_ID']
 schemes = [s for item in info['CFBundleURLTypes'] for s in item['CFBundleURLSchemes']]
 assert firebase['REVERSED_CLIENT_ID'] in schemes
 bundle_ids = re.findall(r'PRODUCT_BUNDLE_IDENTIFIER = ([^;]+);', project)
-assert bundle_ids and all(b == firebase['BUNDLE_ID'] or b == firebase['BUNDLE_ID'] + '.RunnerTests' for b in bundle_ids), bundle_ids
+assert set(bundle_ids) == {firebase['BUNDLE_ID']}, bundle_ids
 assert project.count('GoogleService-Info.plist in Resources */,') == 1
 ios_options = options.split('static const FirebaseOptions ios =', 1)[1]
 for key in ('GOOGLE_APP_ID', 'PROJECT_ID', 'BUNDLE_ID', 'CLIENT_ID'):

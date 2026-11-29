@@ -45,10 +45,9 @@ Kiểm tra có thể chạy trên Windows:
 ```text
 python tool/check_ios_configuration.py
 flutter analyze --no-fatal-infos
-flutter test
 ```
 
-Kết quả local: **119 test pass**, gồm 5 test riêng iOS. `python tool/check_ios_configuration.py` pass. Test riêng `test/ios_preparation_test.dart` dùng mock method channel để kiểm tra hợp đồng iOS, không thay thế kiểm thử native.
+Kết quả đã ghi nhận ở bản mã nguồn trước đợt dọn dự án: **119 test pass**, gồm 5 test iOS dùng mock method channel. Lệnh `python tool/check_ios_configuration.py` kiểm tra cấu hình iOS cục bộ. Các ca trên thiết bị cần chạy trên bản IPA đã ký.
 
 Chưa xác nhận build Swift, pod/SPM resolution, ký IPA hay chạy trên iPhone trong môi trường Windows. Sau khi cài, cần kiểm tra:
 

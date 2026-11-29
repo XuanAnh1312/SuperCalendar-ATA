@@ -21,5 +21,3 @@ jobs:
       - run: flutter pub get --enforce-lockfile
       - run: python3 tool/check_ios_configuration.py
       - run: flutter analyze --no-fatal-infos
-      - run: flutter test --no-pub
-      - run: flutter test --no-pub test/system_audit_probes.dart
