@@ -35,8 +35,10 @@ jobs:
           flutter pub get
           pod --version
           python3 tool/check_ios_configuration.py
-      - name: Analyze
-        run: flutter analyze --no-fatal-infos
+      - name: Analyze and test
+        run: |
+          flutter analyze --no-fatal-infos
+          flutter test
       - name: Build for physical iPhone
         run: flutter build ios --release --no-codesign --dart-define=USE_FIREBASE=true
       - name: Package unsigned IPA

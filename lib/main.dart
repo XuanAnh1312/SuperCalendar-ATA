@@ -33,11 +33,11 @@ Future<void> _boot() async {
     final state = AppState(
       store: await SqliteDocumentStore.open(),
       notifications: kIsWeb
-          ? const NoopNotificationService(permissionGranted: false)
+          ? NoopNotificationService(permissionGranted: false)
           : LocalNotificationService(),
       systemCalendar: AndroidSystemCalendarService(),
     );
-    await state.load();
+    await state.load(seedDemoData: false);
     final app = SuperCalendarApp(state: state);
     runApp(_PlannerWithOptionalAuth(app: app));
   } catch (error, stackTrace) {

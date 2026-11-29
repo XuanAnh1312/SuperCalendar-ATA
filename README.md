@@ -25,6 +25,7 @@ Các lệnh:
 flutter pub get                 # cài package
 flutter run                     # chạy trên thiết bị/emulator đang kết nối
 flutter analyze                 # kiểm tra lint
+flutter test test/<file>.dart   # chạy test (nên chạy từng file)
 flutter build apk --release     # build APK release
 ```
 
@@ -32,7 +33,7 @@ Ký bản release: tạo `android/key.properties` trỏ tới file keystore (c�
 
 Lần mở đầu tiên, ứng dụng hiện Onboarding (FR-01) với bộ lịch trống. Người dùng có thể chọn bật dữ liệu mẫu (`core/services/seed_data.dart`). Thanh điều hướng có 5 tab: Home, Calendar, To-do, VIP, Settings (AC-01).
 
-CI chạy phân tích tĩnh và kiểm tra cấu hình iOS. Kết quả kiểm thử đã ghi trong báo cáo đồ án thuộc bản mã nguồn trước đợt dọn dự án.
+Test nằm trong `test/`, dùng `MemoryDocumentStore` và service giả, không cần thiết bị. Tên mỗi test ghi mã FR/AC mà nó kiểm tra.
 
 ---
 

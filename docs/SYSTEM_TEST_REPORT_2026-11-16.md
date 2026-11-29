@@ -46,7 +46,7 @@ P1: sai luồng chính, dữ liệu lịch hoặc hành vi reminder. P2: chức 
 | ID | Mức | Bước tái hiện và kết quả thực tế | Kết quả cần có | Bằng chứng |
 |---|---|---|---|---|
 | **AUD-W03** | **P1 — thiếu chức năng** | Thêm sự kiện vào ngày khác trong cùng tuần, render `WallpaperCalendarCard`: không thấy sự kiện đó. Widget chỉ vẽ 7 số ngày và một sự kiện tiếp theo của hôm nay. | Ảnh lịch tuần chứa sự kiện của **đủ 7 ngày theo ngày/giờ** như yêu cầu đã xác nhận. | Widget test W03; `lib/features/lock_screen/presentation/widgets/lock_widgets.dart`, `WallpaperCalendarCard` |
-| **AUD-WEB01** | **P1 đối với bản Web** | Có VIP → Edit Your Screen → Background → Wallpaper/Change → Your photo → Use Your photo → chọn JPG hợp lệ. Ảnh không được áp dụng, phát sinh `MissingPluginException(...getApplicationDocumentsDirectory...plugins.flutter.io/path_provider)`. | Chọn và lưu ảnh bằng cơ chế lưu trữ hỗ trợ Web; hoặc thông báo rõ bản Web không hỗ trợ trước thao tác. Không phát sinh exception không được xử lý. | Chrome, ảnh chụp preview `web-save-image-no-success.png`; `edit_screen.dart::_pickPhoto` |
+| **AUD-WEB01** | **P1 đối với bản Web** | Có VIP → Edit Your Screen → Background → Wallpaper/Change → Your photo → Use Your photo → chọn JPG hợp lệ. Ảnh không được áp dụng, phát sinh `MissingPluginException(...getApplicationDocumentsDirectory...plugins.flutter.io/path_provider)`. | Chọn và lưu ảnh bằng cơ chế lưu trữ hỗ trợ Web; hoặc thông báo rõ bản Web không hỗ trợ trước thao tác. Không phát sinh exception không được xử lý. | Chrome, ảnh `web-vip-photo-import-no-change.png`; `edit_screen.dart::_pickPhoto` |
 | **AUD-WEB02** | **P1 đối với luồng xuất trên Web** | Edit Your Screen → Save Image. Phát sinh `MissingPluginException(No implementation found for method hasAccess on channel gal)`, không có ảnh tải xuống/màn thành công. | Có luồng tải PNG trên Web hoặc chặn có giải thích theo nền tảng. Lỗi phải được hiển thị cho người dùng. | Chrome, ảnh `web-save-image-no-success.png`; `edit_screen.dart::_saveImage` |
 | **AUD-W02** | **P1** | Đặt viewport vật lý 1080×2400, gọi Set Wallpaper với service capture. PNG thực tế có kích thước **1080×1702**. | Xuất ảnh đúng kích thước/tỉ lệ màn hình đã quy định; không phụ thuộc canvas cố định 330×520. | Widget test W02 đọc header PNG; `edit_screen.dart::_export`, `_canvasWidth`, `_canvasHeight` |
 | **AUD-W01** | **P2** | Settings → Week start = Sunday; render lịch wallpaper ngày 09/10/2026. Vẫn hiển thị tuần Monday 5 → Sunday 11. | Sunday 4 → Saturday 10, nhất quán với Calendar và Settings. | Widget test W01; `WallpaperCalendarCard` tính Monday trực tiếp |
@@ -147,6 +147,7 @@ Các probe dùng `MemoryDocumentStore`/`NoopNotificationService`; test PNG thay 
 Bằng chứng kèm báo cáo trong [qa/2026-11-16](qa/2026-11-16/):
 
 - `diagnostic-probes.txt`: Expected/Actual và stack trace của các probe.
+- `web-vip-photo-import-no-change.png`: sau chọn JPG trên Web.
 - `web-save-image-no-success.png`: Save Image trên Web không hoàn thành.
 - `web-free-photo-vip-gate.png`: Free bị chặn đúng ở tính năng ảnh cá nhân.
 - `android-system-ui-blocker.png`: lỗi môi trường máy ảo, không quy thành lỗi app.

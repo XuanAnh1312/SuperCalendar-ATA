@@ -96,7 +96,9 @@ class AndroidSystemCalendarService implements SystemCalendarService {
         'from': from.millisecondsSinceEpoch,
         'to': to.millisecondsSinceEpoch,
       });
-      return [for (final row in rows ?? const <Map>[]) _rowToEvent(row)];
+      return [
+        for (final row in rows ?? const <Map>[]) _rowToEvent(row),
+      ];
     } on PlatformException {
       return [];
     } on MissingPluginException {
@@ -190,23 +192,50 @@ class AndroidSystemCalendarService implements SystemCalendarService {
       (s == null || s.trim().isEmpty) ? null : s.trim();
 }
 
-/// Disables automatic calendar access for app state without a calendar service.
-class NoopSystemCalendarService implements SystemCalendarService {
-  const NoopSystemCalendarService();
+/// Scripted calendar for unit tests and the desktop preview.
+class FakeSystemCalendarService implements SystemCalendarService {
+  FakeSystemCalendarService({
+    this.granted = false,
+    this.grantOnRequest = true,
+    List<CalendarEvent>? events,
+    List<DeviceCalendar>? calendars,
+  }) : _events = events ?? [],
+       _calendars = calendars ?? [];
+
+  bool granted;
+  bool grantOnRequest;
+  int requests = 0;
+  int openSettingsCalls = 0;
+  final List<CalendarEvent> _events;
+  final List<DeviceCalendar> _calendars;
 
   @override
-  Future<bool> hasPermission() async => false;
+  Future<bool> hasPermission() async => granted;
 
   @override
-  Future<bool> requestPermission() async => false;
+  Future<bool> requestPermission() async {
+    requests++;
+    granted = grantOnRequest;
+    return granted;
+  }
 
   @override
-  Future<List<CalendarEvent>> events(DateTime from, DateTime to) async =>
-      const [];
+  Future<List<CalendarEvent>> events(DateTime from, DateTime to) async {
+    if (!granted) return [];
+    return _events
+        .where((e) => !e.startTime.isBefore(from) && e.startTime.isBefore(to))
+        .toList();
+  }
 
   @override
-  Future<List<DeviceCalendar>> calendars() async => const [];
+  Future<List<DeviceCalendar>> calendars() async {
+    if (!granted) return [];
+    return List.unmodifiable(_calendars);
+  }
 
   @override
-  Future<bool> openAppSettings() async => false;
+  Future<bool> openAppSettings() async {
+    openSettingsCalls++;
+    return true;
+  }
 }

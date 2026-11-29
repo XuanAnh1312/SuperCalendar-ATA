@@ -113,7 +113,7 @@ Future<void> runDailyWallpaperWorker() async {
     store = await SqliteDocumentStore.open();
     final renderedAt = DateTime.parse(data['renderDay'] as String);
     app = AppState(store: store, clock: () => renderedAt);
-    await app.load();
+    await app.load(seedDemoData: false);
     if (app.settings.useSystemCalendar) {
       final calendar = AndroidSystemCalendarService();
       if (await calendar.hasPermission()) {

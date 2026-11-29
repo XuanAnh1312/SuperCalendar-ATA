@@ -39,8 +39,8 @@ class AppState extends ChangeNotifier {
     NotificationService? notifications,
     SystemCalendarService? systemCalendar,
     DateTime Function()? clock,
-  }) : notifications = notifications ?? const NoopNotificationService(),
-       systemCalendar = systemCalendar ?? const NoopSystemCalendarService(),
+  }) : notifications = notifications ?? NoopNotificationService(),
+       systemCalendar = systemCalendar ?? FakeSystemCalendarService(),
        clock = clock ?? DateTime.now {
     tasks = TaskRepository(store, clock: this.clock);
     eventExceptions = EventExceptionRepository(store);
@@ -120,9 +120,14 @@ class AppState extends ChangeNotifier {
 
   // ---- Loading ------------------------------------------------------------
 
-  /// Reads local data. Onboarding handles optional sample data.
-  Future<void> load() async {
+  /// Reads local data. Test and demo hosts can opt into first-run sample data.
+  Future<void> load({bool seedDemoData = true}) async {
     await _loadRepositories();
+    if (seedDemoData && !settings.seeded) {
+      seedSampleData(this);
+      account.updateSettings((s) => s.seeded = true);
+      await flush();
+    }
     selectedDay = today;
     AppStrings.vi = settings.language == AppStrings.vietnamese;
     applyTheme();

@@ -5,7 +5,7 @@ Android application ID and iOS bundle ID: `com.supercalendar.app`. Registered pl
 
 ## Run
 
-`flutter run -d chrome` opens the local planner first, then initializes optional Firebase authentication. Authentication initialization errors leave the local planner available.
+`flutter run -d chrome` initializes Firebase before opening the local planner.
 For offline feature development, use
 `flutter run -d chrome --dart-define=USE_FIREBASE=false`.
 Windows keeps using the local planner. iOS Firebase and Google Sign-In configuration
@@ -46,10 +46,10 @@ Existing VIP purchases are still the prototype's mock flow.
 
 ## Verification
 
-Earlier automated checks covered session restoration, duplicate sign-in taps,
-cancellation and retry, failed sign-out, and card interactions with a fake
-repository. Actual Google consent and sign-in require manual testing with a
-Google account.
+`flutter test test/firebase_auth_test.dart` covers restored sessions, duplicate
+sign-in taps, cancelled sign-in and retry, failed sign-out, and card interactions
+with a fake repository. Actual Google consent and sign-in require manual testing
+with a Google account; these unit tests do not verify production OAuth.
 
 Manual Chrome acceptance:
 
@@ -62,7 +62,7 @@ Manual Chrome acceptance:
 6. Sign out and reload. The card must offer Continue with Google again.
 7. Verify the new user appears in Firebase Console > Authentication > Users.
 
-Automated verification recorded for this milestone: 74 tests passed. Static analysis reported
+Automated verification for this milestone: 74 tests pass. Static analysis reports
 only Flutter Material deprecation information; no errors or warnings. Real Google
 OAuth consent, Android sign-in, and release certificate configuration are not yet
 verified by these checks.
