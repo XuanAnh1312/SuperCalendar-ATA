@@ -292,7 +292,10 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
                   AppCard(
                     shadow: false,
                     borderColor: Colors.transparent,
-                    padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 12,
+                    ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -301,8 +304,8 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
                         ColorDots(
                           colors: AppColors.accents,
                           index: _color,
-                          size: 12,
-                          spacing: 6,
+                          size: 24,
+                          spacing: 8,
                           onChanged: (i) => setState(() => _color = i),
                         ),
                       ],
