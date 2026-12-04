@@ -724,7 +724,7 @@ class LocalNotificationService implements NotificationService {
   /// The ongoing Quick Note notification (FR-20).
   ///
   /// Shows the current Quick Note text, with a RemoteInput field for editing
-  /// and Save / Open app action buttons (FR-20.02, FR-20.03).
+  /// and Write note / Open app action buttons (FR-20.02, FR-20.03).
   @override
   Future<void> showQuickNoteNotification(String text) async {
     await init();
@@ -737,7 +737,7 @@ class LocalNotificationService implements NotificationService {
         !await hasPermission())
       return;
     final displayText = (settings.lockScreenHideDetails || text.isEmpty)
-        ? tr('Tap to write a quick note')
+        ? tr('Expand to write a quick note')
         : text;
     return _plugin.show(
       id: _quickNoteId,
@@ -770,7 +770,7 @@ class LocalNotificationService implements NotificationService {
           actions: [
             AndroidNotificationAction(
               NotificationActions.saveNote,
-              tr('Save note'),
+              tr('Write note'),
               cancelNotification: false,
               inputs: [
                 AndroidNotificationActionInput(label: tr('Type a note…')),

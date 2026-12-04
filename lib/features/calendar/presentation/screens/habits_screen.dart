@@ -85,22 +85,35 @@ class _HabitsScreenState extends State<HabitsScreen> {
     final today = app.today;
     final habits = app.habits.occurrences(today);
     return Scaffold(
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        backgroundColor: AppColors.background,
+        scrolledUnderElevation: 0,
+        toolbarHeight: 70,
+        titleSpacing: 16,
+        title: PageHeader(
+          title: 'Habits',
+          subtitle: 'Generated automatically from your rhythm',
+          leading: Tooltip(
+            message: tr('Back'),
+            child: RoundIconButton(
+              icon: LucideIcons.arrowLeft,
+              onTap: () => Navigator.of(context).maybePop(),
+            ),
+          ),
+          trailing: RoundIconButton(
+            icon: LucideIcons.plus,
+            size: 40,
+            filled: true,
+            onTap: () => _addHabit(context),
+          ),
+        ),
+      ),
       body: SafeArea(
         bottom: false,
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
           children: [
-            PageHeader(
-              title: 'Habits',
-              subtitle: 'Generated automatically from your rhythm',
-              trailing: RoundIconButton(
-                icon: LucideIcons.plus,
-                size: 40,
-                filled: true,
-                onTap: () => _addHabit(context),
-              ),
-            ),
-            const SizedBox(height: 10),
             FilterPillRow(
               labels: _kinds,
               index: _filter,
@@ -118,19 +131,9 @@ class _HabitsScreenState extends State<HabitsScreen> {
               ),
             ),
             const SizedBox(height: 16),
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    trf('Today · {n} occurrences', {'n': habits.length}),
-                    style: AppText.cardTitle(),
-                  ),
-                ),
-                GestureDetector(
-                  onTap: () => Navigator.of(context).maybePop(),
-                  child: Text(tr('Manage habits'), style: AppText.action()),
-                ),
-              ],
+            Text(
+              trf('Today · {n} occurrences', {'n': habits.length}),
+              style: AppText.cardTitle(),
             ),
             const SizedBox(height: 10),
             if (habits.isEmpty)

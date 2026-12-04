@@ -50,6 +50,8 @@ dependencies:
   file_picker: 10.3.10
 
 dev_dependencies:
+  flutter_test:
+    sdk: flutter
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
   # activated in the `analysis_options.yaml` file located at the root of your
@@ -71,6 +73,7 @@ flutter:
   # Built-in wallpapers of Edit Your Screen (Personalize design artwork).
   assets:
     - assets/wallpapers/
+    - assets/pets/
 
   fonts:
     - family: Inter

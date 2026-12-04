@@ -65,6 +65,15 @@ class _CalendarScreenState extends State<CalendarScreen> {
         ? 2
         : 0;
     return Scaffold(
+      appBar: ModalRoute.of(context)?.canPop == true
+          ? AppBar(
+              automaticallyImplyLeading: false,
+              backgroundColor: AppColors.background,
+              scrolledUnderElevation: 0,
+              titleSpacing: 16,
+              title: const TopBar(title: 'Calendar'),
+            )
+          : null,
       body: SafeArea(
         bottom: false,
         child: RefreshIndicator(

@@ -203,6 +203,10 @@ class _SuperCalendarAppState extends State<SuperCalendarApp>
         debugShowCheckedModeBanner: false,
         navigatorKey: rootNavigatorKey,
         theme: buildAppTheme(),
+        builder: (context, child) => ColoredBox(
+          color: AppColors.background,
+          child: ScreenBackground(imagePath: AppTheme.current.backgroundPhoto, child: child ?? const SizedBox.shrink()),
+        ),
         home: _app.settings.onboarded
             ? const AppShell()
             : OnboardingScreen(

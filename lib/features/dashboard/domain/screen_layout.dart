@@ -504,12 +504,13 @@ class ScreenLayout {
         off(WidgetType.goals),
         off(WidgetType.snapshot),
       ],
+      // Concept design order: To-do, This week, Quick Note, Goals, Habits, (Snapshot/Weather off)
       _ => [
         on(WidgetType.todo),
-        on(WidgetType.habits),
         on(WidgetType.week),
-        on(WidgetType.goals),
         on(WidgetType.quickNote),
+        on(WidgetType.goals),
+        on(WidgetType.habits),
         on(WidgetType.snapshot),
         off(WidgetType.weather),
       ],

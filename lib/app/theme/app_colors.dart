@@ -8,7 +8,10 @@ import 'package:flutter_application/app/theme/app_theme_data.dart';
 abstract final class AppColors {
   static AppPalette get _p => AppTheme.palette;
 
-  static Color get background => _p.background;
+  static Color get background {
+    final index = AppTheme.current.backgroundSwatch;
+    return index == null ? _p.background : accentSurface(index);
+  }
   static Color get surface => _p.surface;
   static Color get border => _p.border;
   static Color get subtle => _p.subtle;

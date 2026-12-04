@@ -7,6 +7,7 @@ import 'package:flutter_application/app/theme/app_colors.dart';
 import 'package:flutter_application/app/theme/app_text.dart';
 import 'package:flutter_application/core/data/repository.dart';
 import 'package:flutter_application/core/services/app_state.dart';
+import 'package:flutter_application/core/services/auto_wallpaper_service.dart';
 import 'package:flutter_application/core/utils/date_formatter.dart';
 import 'package:flutter_application/core/widgets/app_widgets.dart';
 import 'package:flutter_application/features/calendar/data/event_repository.dart';
@@ -158,10 +159,20 @@ class _EventScopeSheetState extends State<_EventScopeSheet> {
 }
 
 class EventFormScreen extends StatefulWidget {
-  const EventFormScreen({super.key, this.initialDate, this.event});
+  const EventFormScreen({
+    super.key,
+    this.initialDate,
+    this.initialTitle,
+    this.initialStartMinutes,
+    this.initialEndMinutes,
+    this.event,
+  });
 
   /// Day preselected for a new event.
   final DateTime? initialDate;
+  final String? initialTitle;
+  final int? initialStartMinutes;
+  final int? initialEndMinutes;
 
   /// Event being edited; null to create one.
   final CalendarEvent? event;
@@ -171,17 +182,19 @@ class EventFormScreen extends StatefulWidget {
 }
 
 class _EventFormScreenState extends State<EventFormScreen> {
-  late final _title = TextEditingController(text: widget.event?.title);
+  late final _title = TextEditingController(
+    text: widget.event?.title ?? widget.initialTitle,
+  );
   late final _location = TextEditingController(text: widget.event?.location);
   late final _notes = TextEditingController(text: widget.event?.description);
 
   DateTime? _date;
-  late int _start = widget.event?.startMinutes ?? 14 * 60;
+  late int _start =
+      widget.event?.startMinutes ?? widget.initialStartMinutes ?? 14 * 60;
   late int _end = widget.event == null
-      ? 15 * 60
+      ? widget.initialEndMinutes ?? 15 * 60
       : widget.event!.endTime.hour * 60 + widget.event!.endTime.minute;
   int _endDayOffset = 0;
-  bool _durationFromSettings = false;
   late int _color = widget.event?.colorIndex ?? 0;
   late String _category = widget.event?.category ?? 'Work';
   int? _reminder;
@@ -192,6 +205,12 @@ class _EventFormScreenState extends State<EventFormScreen> {
   bool _initialized = false;
 
   bool get _editing => widget.event != null;
+  bool get _prefilled => !_editing && widget.initialTitle != null;
+  String get _submitLabel => _editing
+      ? 'Save changes'
+      : _prefilled
+      ? 'Add to calendar'
+      : 'Create event';
 
   String? _repeatRule(String repeat) => switch (repeat) {
     'Every day' => 'FREQ=DAILY',
@@ -224,8 +243,7 @@ class _EventFormScreenState extends State<EventFormScreen> {
         ? app.settings.defaultReminderMinutes
         : event.reminderMinutes;
     _calendar = event?.calendar ?? app.settings.defaultCalendar;
-    if (event == null && !_durationFromSettings) {
-      _durationFromSettings = true;
+    if (event == null && widget.initialEndMinutes == null) {
       _end = (_start + app.settings.defaultEventDurationMinutes).clamp(
         _start + 5,
         24 * 60 - 1,
@@ -398,6 +416,7 @@ class _EventFormScreenState extends State<EventFormScreen> {
   }
 
   Future<void> _save() async {
+    if (ModalRoute.of(context)?.isCurrent != true) return;
     final title = _title.text.trim();
     if (title.isEmpty) {
       showAppSnack(context, 'Give the event a title first');
@@ -512,6 +531,9 @@ class _EventFormScreenState extends State<EventFormScreen> {
       app.events.save(existing);
     }
     app.selectDay(date);
+    if (_prefilled && supportsDailyWallpaper) {
+      unawaited(_refreshWallpaperAfterSave(app));
+    }
     if (_reminder != null) unawaited(app.ensureRemindersCanFire());
     Navigator.of(context).pop();
     showAppSnack(
@@ -522,16 +544,38 @@ class _EventFormScreenState extends State<EventFormScreen> {
     );
   }
 
+  Future<void> _refreshWallpaperAfterSave(AppState app) async {
+    try {
+      await app.events.flush();
+      await AutoWallpaperService.catchUp(
+        contentRevision: AutoWallpaperService.contentRevision(app),
+      );
+    } catch (error) {
+      debugPrint('Could not save event for the wallpaper update: $error');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     return Scaffold(
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        backgroundColor: AppColors.background,
+        scrolledUnderElevation: 0,
+        titleSpacing: 18,
+        title: TopBar(
+          title: _editing ? 'Edit event' : 'New event',
+          close: true,
+          trailing: _prefilled
+              ? TopBarAction(label: _submitLabel, onTap: _save)
+              : null,
+        ),
+      ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(18, 10, 18, 24),
           children: [
-            TopBar(title: _editing ? 'Edit event' : 'New event', close: true),
-            const SizedBox(height: 12),
             AppCard(
               padding: const EdgeInsets.fromLTRB(14, 14, 14, 10),
               borderColor: AppColors.primary,
@@ -546,7 +590,7 @@ class _EventFormScreenState extends State<EventFormScreen> {
                   ),
                   TextField(
                     controller: _title,
-                    autofocus: !_editing,
+                    autofocus: !_editing && !_prefilled,
                     style: AppText.s(18),
                     textCapitalization: TextCapitalization.sentences,
                     decoration: InputDecoration(
@@ -756,7 +800,7 @@ class _EventFormScreenState extends State<EventFormScreen> {
             ),
             const SizedBox(height: 12),
             PrimaryButton(
-              label: _editing ? 'Save changes' : 'Create event',
+              label: _submitLabel,
               icon: _editing ? LucideIcons.check : LucideIcons.calendarPlus,
               onTap: _save,
             ),

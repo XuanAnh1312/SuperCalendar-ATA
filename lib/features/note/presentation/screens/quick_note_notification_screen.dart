@@ -9,6 +9,7 @@ import 'package:flutter_application/core/widgets/app_widgets.dart';
 import 'package:flutter_application/core/utils/strings.dart';
 import 'package:flutter_application/features/note/data/note_repository.dart';
 import 'package:flutter_application/features/note/presentation/screens/note_edit_screen.dart';
+import 'package:flutter_application/features/note/presentation/widgets/quick_note_event_button.dart';
 
 /// In-app preview of the notification shade with the Quick Note
 /// notification. The note is saved to the same database the dashboard reads.
@@ -65,7 +66,7 @@ class _QuickNoteNotificationScreenState
   }
 
   void _openApp() {
-    Navigator.of(context).pushReplacement(
+    Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => const NoteEditScreen(quick: true),
       ),
@@ -88,6 +89,13 @@ class _QuickNoteNotificationScreenState
         (oldLength > 0 && note.text.isNotEmpty ? 1 : 0);
     final now = app.now;
     return Scaffold(
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        backgroundColor: AppColors.shadeTop,
+        scrolledUnderElevation: 0,
+        titleSpacing: 14,
+        title: const TopBar(title: 'Preview Quick Note', close: true),
+      ),
       body: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
@@ -100,39 +108,18 @@ class _QuickNoteNotificationScreenState
           child: ListView(
             padding: const EdgeInsets.fromLTRB(14, 12, 14, 24),
             children: [
-              Row(
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          '${now.hour}:${now.minute.toString().padLeft(2, '0')}',
-                          style: AppText.s(24),
-                        ),
-                        const SizedBox(height: 3),
-                        Text(
-                          shortDate(app.today),
-                          style: AppText.s(10, color: AppColors.muted),
-                        ),
-                      ],
-                    ),
+                  Text(
+                    '${now.hour}:${now.minute.toString().padLeft(2, '0')}',
+                    style: AppText.s(24),
                   ),
-                  for (final icon in const [
-                    LucideIcons.penLine,
-                    LucideIcons.power,
-                    LucideIcons.settings,
-                  ])
-                    GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: icon == LucideIcons.power
-                          ? () => Navigator.of(context).pop()
-                          : null,
-                      child: Padding(
-                        padding: const EdgeInsets.only(left: 14),
-                        child: Icon(icon, size: 18, color: AppColors.text),
-                      ),
-                    ),
+                  const SizedBox(height: 3),
+                  Text(
+                    shortDate(app.today),
+                    style: AppText.s(10, color: AppColors.muted),
+                  ),
                 ],
               ),
               const SizedBox(height: 22),
@@ -364,6 +351,8 @@ class _QuickNoteNotificationScreenState
                           ),
                         ],
                       ),
+                      const SizedBox(height: 8),
+                      QuickNoteEventButton(controller: note),
                     ],
                   ],
                 ),
@@ -412,23 +401,16 @@ class _QuickNoteNotificationScreenState
                 ),
               ],
               const SizedBox(height: 14),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  SoftPill(
-                    label: 'Notification settings',
-                    color: AppColors.subtle,
-                    textColor: AppColors.muted,
-                    onTap: () => Navigator.of(context).pop(),
-                  ),
-                  SoftPill(
+              if (_mailVisible)
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: SoftPill(
                     label: 'Clear',
                     color: AppColors.subtle,
                     textColor: AppColors.muted,
                     onTap: () => setState(() => _mailVisible = false),
                   ),
-                ],
-              ),
+                ),
             ],
           ),
         ),

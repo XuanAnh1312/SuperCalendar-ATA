@@ -8,6 +8,7 @@ import 'package:flutter_application/core/widgets/app_widgets.dart';
 import 'package:flutter_application/features/note/domain/note.dart';
 import 'package:flutter_application/core/utils/strings.dart';
 import 'package:flutter_application/features/note/data/note_repository.dart';
+import 'package:flutter_application/features/note/presentation/widgets/quick_note_event_button.dart';
 
 /// Creates a note, edits [note], or edits the Quick Note when [quick] is set.
 class NoteEditScreen extends StatefulWidget {
@@ -154,6 +155,10 @@ class _NoteEditScreenState extends State<NoteEditScreen> {
               ),
             ),
             const SizedBox(height: 14),
+            if (widget.quick) ...[
+              QuickNoteEventButton(controller: _content!),
+              const SizedBox(height: 8),
+            ],
             PrimaryButton(
               label: 'Save note',
               icon: LucideIcons.check,
