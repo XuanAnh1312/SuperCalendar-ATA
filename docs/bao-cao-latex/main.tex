@@ -1,5 +1,5 @@
 % !TEX program = xelatex
-% Báo cáo đồ án SuperCalendar – chuyển từ BaoCao_DoAn_SuperCalendar.docx
+% Báo cáo đồ án SuperCalendar – Nhóm 20
 % Biên dịch bằng XeLaTeX (Overleaf: Menu → Compiler → XeLaTeX).
 \documentclass[a4paper,oneside]{report}
 \usepackage[fontsize=13pt]{scrextend}  % cỡ chữ 13 pt theo mẫu
@@ -98,21 +98,34 @@ Tên đề tài: \textbf{SuperCalendar – Ứng dụng di động quản lý l�
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.206\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.181\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.237\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.375\linewidth-2\tabcolsep\relax}|}
 \hline
-\rowcolor{headblue} \textbf{Họ tên} & \textbf{MSSV} & \textbf{Tài khoản GitHub} & \textbf{Vai trò} \\ \hline
+\rowcolor{headblue} \textbf{Họ tên} & \textbf{MSSV} & \textbf{Tài khoản GitHub} & \textbf{Nhiệm vụ} \\ \hline
 \endfirsthead
 \hline
-\rowcolor{headblue} \textbf{Họ tên} & \textbf{MSSV} & \textbf{Tài khoản GitHub} & \textbf{Vai trò} \\ \hline
+\rowcolor{headblue} \textbf{Họ tên} & \textbf{MSSV} & \textbf{Tài khoản GitHub} & \textbf{Nhiệm vụ} \\ \hline
 \endhead
-Nguyễn Phạm Xuân Anh & 089306017838 & XuanAnh1312 & \textbf{Nhóm trưởng.} Phụ trách dữ liệu cục bộ và Calendar (Event, Habit, Goal, lịch hệ thống); CI/\allowbreak{}CD, build iOS, tích hợp Firebase; kiểm thử hệ thống. \\ \hline
-Đoàn Phương Thiên Ân & 079306092350 & doanphuongthienan & Phụ trách To-do, Notes/\allowbreak{}Quick Note, Notification và Reminder; soạn slide báo cáo. \\ \hline
-Nguyễn Thanh Tuấn & 070206001860 & ngthanhtuann & Phụ trách hồ sơ, Settings, Theme, VIP, Template và Edit Your Screen; soạn đặc tả và báo cáo. \\ \hline
+Nguyễn Phạm Xuân Anh & 089306017838 & XuanAnh1312 & \textbf{Nhóm trưởng.}\begin{itemize}[leftmargin=*,nosep,topsep=0pt]\item Lưu trữ SQLite (DocumentStore, Repository)\item Calendar tháng/\allowbreak{}tuần, Event lặp, Habit, Goal, đọc lịch hệ thống\item Đặt hình nền màn hình khóa, hình nền hằng ngày (Kotlin)\item Đăng nhập Google (Firebase), CI/\allowbreak{}CD, build APK và IPA\item Gộp Pull Request, kiểm thử tổng\end{itemize} \\ \hline
+Đoàn Phương Thiên Ân & 079306092350 & doanphuongthienan & \begin{itemize}[leftmargin=*,nosep,topsep=0pt]\item To-do: Quick Add, lọc, kéo thả, subtask, tag\item Notes và Quick Note, Quick Note trên thanh thông báo\item Notification, Reminder, nút Done/\allowbreak{}Snooze\item Notification màn hình khóa có ô tick task\item Soạn slide và thuyết trình\end{itemize} \\ \hline
+Nguyễn Thanh Tuấn & 070206001860 & ngthanhtuann & \begin{itemize}[leftmargin=*,nosep,topsep=0pt]\item Hồ sơ người dùng, Settings, Theme Light/\allowbreak{}Dark\item VIP, Paywall, thanh toán giả lập, Template Studio\item Edit Your Screen: kéo thả widget, nền, phông\item Thiết kế Figma và dựng giao diện theo Figma\item Soạn đặc tả yêu cầu và báo cáo\end{itemize} \\ \hline
 \caption{Thành viên nhóm và vai trò}\\
 \end{longtable}
 }
 Repository: \textbf{SuperCalendar-ATA} – \url{https://github.com/XuanAnh1312/SuperCalendar-ATA}
 
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.42\linewidth}\centering
+\includegraphics[width=0.55\linewidth]{images/hinh43.png}
+\\[2pt]{\small \textit{Android: tải file APK, cài trực tiếp}}
+\end{minipage}\hspace{1cm}
+\begin{minipage}[t]{0.42\linewidth}\centering
+\includegraphics[width=0.55\linewidth]{images/hinh44.png}
+\\[2pt]{\small \textit{iOS: tải file IPA chưa ký, cài qua AltStore/\allowbreak{}Sideloadly}}
+\end{minipage}
+\caption{Mã QR tải ứng dụng (bản phát hành v2.0.1 trên GitHub Releases)}
+\end{figure}
+
 \subsection*{Bối cảnh và lý do chọn đề tài}
-Sinh viên và người đi làm thường phải dùng nhiều ứng dụng rời rạc: một ứng dụng lịch, một ứng dụng to-do, một nơi ghi chú và một công cụ theo dõi thói quen. Dữ liệu bị phân mảnh, và để xem việc cần làm trong ngày người dùng phải mở khóa máy, mở đúng ứng dụng. Màn hình khóa – nơi được nhìn thấy nhiều nhất trong ngày – gần như không được tận dụng.
+Sinh viên và người đi làm thường phải dùng nhiều ứng dụng rời rạc: một ứng dụng lịch, một ứng dụng to-do, một nơi ghi chú và một công cụ theo dõi thói quen. Dữ liệu bị phân mảnh, và để xem việc cần làm trong ngày người dùng phải mở khóa máy, mở đúng ứng dụng. Trong khi đó, màn hình khóa là chỗ người dùng nhìn vào nhiều lần nhất mỗi ngày nhưng gần như chưa được dùng cho việc này.
 
 Nhóm chọn đề tài SuperCalendar để giải quyết vấn đề đó bằng một ứng dụng duy nhất kết hợp Calendar, To-do, Notes, Habit/\allowbreak{}Goal, với điểm khác biệt: \textbf{xem lịch trình và thao tác nhanh với To-do ngay trên màn hình khóa và thanh thông báo}, đồng thời cho phép cá nhân hóa giao diện bằng Theme/\allowbreak{}Template. Đề tài đủ rộng để áp dụng kiến thức lập trình di động (Flutter, lưu trữ cục bộ, notification, tích hợp native Android) và có hướng thương mại hóa (VIP, Template Marketplace) trong tương lai.
 
@@ -169,7 +182,7 @@ SuperCalendar là ứng dụng productivity viết bằng Flutter/\allowbreak{}D
 \item Ngôn ngữ/\allowbreak{}Framework: Dart \code{\textasciicircum{}3.\allowbreak{}13.\allowbreak{}4}, Flutter (CI dùng 3.50.0), Material; Kotlin cho Android native.
 \item Lưu trữ: SQLite qua \code{sqflite} (\code{sqflite\_\allowbreak{}common\_\allowbreak{}ffi\_\allowbreak{}web} cho Web).
 \item Hệ thống: \code{flutter\_\allowbreak{}local\_\allowbreak{}notifications}, \code{timezone}, \code{image\_\allowbreak{}picker}, \code{gal}, \code{file\_\allowbreak{}picker}, \code{device\_\allowbreak{}info\_\allowbreak{}plus}.
-\item Tài khoản (tùy chọn): \code{firebase\_\allowbreak{}core}, \code{firebase\_\allowbreak{}auth}, \code{google\_\allowbreak{}sign\_\allowbreak{}in}, \code{cloud\_\allowbreak{}firestore}.
+\item Tài khoản (tùy chọn): \code{firebase\_\allowbreak{}core}, \code{firebase\_\allowbreak{}auth}, \code{google\_\allowbreak{}sign\_\allowbreak{}in}.
 \item Kiểm thử/\allowbreak{}CI: \code{flutter\_\allowbreak{}test}, \code{flutter\_\allowbreak{}lints}, GitHub Actions.
 \end{itemize}
 \subsection*{Getting Started}
@@ -250,7 +263,7 @@ Ink (Lockscreen Calendar, Note) & Tùy biến màn hình khóa, tích hợp lị
 \caption{Tóm tắt khảo sát các ứng dụng liên quan}\\
 \end{longtable}
 }
-Các ứng dụng chuyên về màn hình khóa chủ yếu hiển thị thông tin, chưa cho thao tác trực tiếp với việc cần làm; các ứng dụng đa năng thì phức tạp với người dùng phổ thông. SuperCalendar hướng tới khoảng trống này: giao diện tối giản, một nguồn dữ liệu, và cho phép hoàn thành việc cần làm ngay trên thông báo màn hình khóa.
+Các ứng dụng chuyên về màn hình khóa chủ yếu hiển thị thông tin, chưa cho thao tác trực tiếp với việc cần làm; các ứng dụng đa năng thì phức tạp với người dùng phổ thông. Vì vậy nhóm làm SuperCalendar theo hướng ở giữa: giao diện gọn, chỉ một nguồn dữ liệu, và cho phép tick hoàn thành việc cần làm ngay trên thông báo ở màn hình khóa.
 
 \subsection*{3. Mục đích nghiên cứu}
 Xây dựng Prototype ứng dụng di động SuperCalendar trên nền tảng Flutter, kết hợp lịch, việc cần làm, ghi chú, thói quen, mục tiêu, thông báo và màn hình khóa trên cùng một cơ sở dữ liệu cục bộ.
@@ -267,7 +280,7 @@ Xây dựng Prototype ứng dụng di động SuperCalendar trên nền tảng F
 Khảo sát ứng dụng, đặc tả và thiết kế, phát triển lặp theo nhóm chức năng, kiểm thử tự động kết hợp kiểm thử thủ công (chi tiết ở phần Thông tin nhóm và đề tài, Chương 2 và Chương 5).
 
 \subsection*{6. Kết quả đạt được}
-Ứng dụng SuperCalendar chạy trên Android với lịch tháng/\allowbreak{}tuần, sự kiện lặp, mục tiêu, thói quen, việc cần làm, ghi chú, nhắc lịch, thông báo màn hình khóa có ô tick hoàn thành task, tùy chỉnh màn hình, Theme, mô phỏng VIP và đăng nhập Google. Mã nguồn có kiến trúc phân lớp và 176 test pass.
+Ứng dụng SuperCalendar chạy trên Android với lịch tháng/\allowbreak{}tuần, sự kiện lặp, mục tiêu, thói quen, việc cần làm, ghi chú, nhắc lịch, thông báo màn hình khóa có ô tick hoàn thành task, tùy chỉnh màn hình, Theme, mô phỏng VIP và đăng nhập Google. Hoàn thành 21/22 yêu cầu chức năng (FR-17 để giai đoạn sau), 16/16 test tự động pass, 7/7 ca kiểm thử thủ công đạt. Bản iOS mới build được, còn thiếu các chức năng màn hình khóa.
 
 \subsection*{7. Kết cấu báo cáo}
 Ngoài phần thông tin nhóm, lời mở đầu và tài liệu tham khảo, báo cáo gồm 7 chương:
@@ -283,9 +296,9 @@ Ngoài phần thông tin nhóm, lời mở đầu và tài liệu tham khảo, b
 \end{itemize}
 \chapter{TỔNG QUAN VÀ CƠ SỞ LÝ THUYẾT}
 \section{Giới thiệu bài toán}
-SuperCalendar hướng tới người dùng cá nhân cần một nơi duy nhất để lên kế hoạch (Plan), thực hiện (Do), cá nhân hóa (Personalize) và nhìn thấy thông tin sớm nhất (See it first). Prototype tập trung minh họa 12 tính năng cốt lõi: quản lý Calendar, To-do, Notes, lưu trữ dữ liệu trên thiết bị, đọc lịch hệ thống, gửi Notification, hiển thị lịch và To-do có thể tương tác trên màn hình khóa, Theme, và mô phỏng VIP cùng mua Template. Marketplace được xác định là phạm vi của giai đoạn tiếp theo.
+SuperCalendar dành cho người dùng cá nhân muốn gom việc lên lịch, làm việc, ghi chú và tùy chỉnh giao diện vào một ứng dụng, đồng thời xem được lịch trong ngày mà không cần mở ứng dụng. Prototype tập trung minh họa 12 tính năng cốt lõi: quản lý Calendar, To-do, Notes, lưu trữ dữ liệu trên thiết bị, đọc lịch hệ thống, gửi Notification, hiển thị lịch và To-do có thể tương tác trên màn hình khóa, Theme, và mô phỏng VIP cùng mua Template. Marketplace được xác định là phạm vi của giai đoạn tiếp theo.
 
-Ý tưởng khác biệt được nhóm đặt làm trọng tâm: người dùng nhìn thấy lịch trình ngay trên màn hình khóa và đánh dấu hoàn thành To-do mà không cần mở toàn bộ ứng dụng. Vì Android không cho ứng dụng bên thứ ba đặt widget tùy ý lên màn hình khóa điện thoại (OI-07), nhóm hiện thực bằng ongoing notification có action, kết hợp xuất ảnh nền chứa lịch tuần.
+Điểm nhóm muốn làm khác các ứng dụng hiện có là: người dùng nhìn thấy lịch trình ngay trên màn hình khóa và đánh dấu hoàn thành To-do mà không cần mở toàn bộ ứng dụng. Vì Android không cho ứng dụng bên thứ ba đặt widget tùy ý lên màn hình khóa điện thoại (OI-07), nhóm hiện thực bằng ongoing notification có action, kết hợp xuất ảnh nền chứa lịch tuần.
 
 \section{Flutter và Dart}
 Flutter là SDK mã nguồn mở của Google để xây dựng giao diện đa nền tảng từ một codebase Dart [1]. Giao diện được mô tả bằng cây widget khai báo (declarative); khi state thay đổi, framework dựng lại phần cây bị ảnh hưởng và engine vẽ trực tiếp bằng Skia/\allowbreak{}Impeller nên giao diện nhất quán giữa Android, iOS và Web. Dart hỗ trợ biên dịch AOT cho bản release và JIT với hot reload khi phát triển, có null safety và mô hình bất đồng bộ \code{Future}/\allowbreak{}\code{async}/\allowbreak{}\code{await} [2].
@@ -296,7 +309,7 @@ Dự án dùng Material Design [13] (\code{uses-material-design: true}), font In
 Thay vì dùng thư viện ngoài (Provider, Bloc, Riverpod), nhóm dùng cơ chế có sẵn của Flutter [3]: mỗi repository kế thừa \code{ChangeNotifier}; lớp \code{AppState} lắng nghe tất cả repository và tự thông báo khi dữ liệu đổi; \code{AppScope} (\code{InheritedNotifier<AppState>}) đưa \code{AppState} xuống cây widget. Màn hình gọi \code{AppScope.\allowbreak{}of(context)} để đọc và tự rebuild, hoặc \code{AppScope.\allowbreak{}read(context)} trong callback. Cách này ít phụ thuộc, dễ test vì \code{AppState} nhận \code{DocumentStore}, \code{NotificationService}, \code{SystemCalendarService} và đồng hồ \code{clock} qua constructor (dependency injection).
 
 \section{SQLite và mô hình Document Store}
-SQLite là CSDL quan hệ nhúng, lưu trong một file trong vùng riêng của ứng dụng, hỗ trợ transaction. Package \code{sqflite} [5] cung cấp API bất đồng bộ cho Android/\allowbreak{}iOS; trên Web dùng \code{sqflite\_\allowbreak{}common\_\allowbreak{}ffi\_\allowbreak{}web} (SQLite biên dịch WebAssembly). Nhóm không thiết kế bảng chuẩn hóa nhiều cột mà dùng mô hình \textbf{document store}: mỗi collection là một bảng hai cột \code{id TEXT PRIMARY KEY, data TEXT} chứa model mã hóa JSON. Ưu điểm: thêm trường vào model không cần migration cột, giao diện lưu trữ chỉ có 4 hàm (\code{readAll}, \code{put}, \code{delete}, \code{close}) nên thay bằng bộ nhớ trong khi test hoặc bằng cloud sau này rất dễ. Nhược điểm: không truy vấn/\allowbreak{}lọc bằng SQL theo trường; toàn bộ collection được nạp vào bộ nhớ.
+SQLite là CSDL quan hệ nhúng, lưu trong một file trong vùng riêng của ứng dụng, hỗ trợ transaction. Package \code{sqflite} [5] cung cấp API bất đồng bộ cho Android/\allowbreak{}iOS; trên Web dùng \code{sqflite\_\allowbreak{}common\_\allowbreak{}ffi\_\allowbreak{}web} (SQLite biên dịch WebAssembly). Nhóm không thiết kế bảng chuẩn hóa nhiều cột mà dùng mô hình \textbf{document store}: mỗi collection là một bảng hai cột \code{id TEXT PRIMARY KEY, data TEXT} chứa model mã hóa JSON. Ưu điểm: thêm trường vào model không cần migration cột, giao diện lưu trữ chỉ có 4 hàm (\code{readAll}, \code{put}, \code{delete}, \code{close}) nên khi test có thể thay bằng bản lưu trong bộ nhớ, sau này cũng có thể thay bằng cloud mà không phải sửa các tầng trên. Nhược điểm: không truy vấn/\allowbreak{}lọc bằng SQL theo trường; toàn bộ collection được nạp vào bộ nhớ.
 
 \section{Tích hợp Android: Notification, MethodChannel, quyền hệ thống}
 \begin{itemize}
@@ -312,7 +325,7 @@ Firebase Authentication cung cấp đăng nhập bằng Google mà không cần 
 \begin{itemize}
 \item \textbf{ISO 8601} [15]: tuần bắt đầu Thứ Hai và cách đánh số tuần (BR-15, AC-12).
 \item \textbf{RFC 5545 (iCalendar RRULE)} [14]: chuỗi quy tắc lặp của Event/\allowbreak{}Habit (\code{repeatRule}), ví dụ \code{FREQ=DAILY} (mỗi ngày), \code{FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR} (các ngày trong tuần), \code{UNTIL=} (lặp đến ngày); ứng dụng hỗ trợ \code{FREQ}, \code{BYDAY}, \code{UNTIL}.
-\item \textbf{Git/\allowbreak{}GitHub, Pull Request, GitHub Actions} [16]: quản lý mã nguồn và CI (\code{.\allowbreak{}github/\allowbreak{}workflows/\allowbreak{}checks.\allowbreak{}yml}, \code{dart.\allowbreak{}yml}).
+\item \textbf{Git/\allowbreak{}GitHub, Pull Request, GitHub Actions} [16]: quản lý mã nguồn và CI (\code{.\allowbreak{}github/\allowbreak{}workflows/\allowbreak{}checks.\allowbreak{}yml}, \code{dart.\allowbreak{}yml}, \code{mobile-release.\allowbreak{}yml}).
 \item \textbf{Figma}: thiết kế giao diện (file SuperCalendar trên Figma); ảnh export lưu trong thư mục \code{design/\allowbreak{}}.
 \item \textbf{flutter\_\allowbreak{}test, flutter\_\allowbreak{}lints}: kiểm thử tự động và quy tắc lint (\code{analysis\_\allowbreak{}options.\allowbreak{}yaml}).
 \end{itemize}
@@ -591,8 +604,24 @@ Notification actions: done, snooze, skip, addTask, saveNote, toggleTask & Androi
 \includegraphics[width=0.97\linewidth,height=0.6\textheight,keepaspectratio]{images/hinh06.png}
 \caption{Luồng xử lý nút Done trên notification}
 \end{figure}
+\section{Sơ đồ tuần tự: đặt hình nền màn hình khóa}
+Đây là luồng nhóm tâm đắc nhất vì nó đưa lịch trình lên thẳng màn hình khóa. Sơ đồ ở Hình~\ref{fig:seq} theo thứ tự Actor $\rightarrow$ Boundary $\rightarrow$ Control $\rightarrow$ Entity; nét liền là lời gọi, nét đứt là giá trị trả về.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{images/hinh42.png}
+\caption{Sequence diagram – đặt hình nền màn hình khóa từ Edit Your Screen}\label{fig:seq}
+\end{figure}
+\begin{enumerate}[leftmargin=*]
+\item Người dùng bấm ``Set Wallpaper'' trên màn hình Edit Your Screen.
+\item Màn hình gọi \code{capture()} để chụp vùng thiết kế (\code{WallpaperScene}) thành ảnh PNG đúng độ phân giải của máy.
+\item Nếu bố cục có thay đổi, \code{LayoutRepository} lưu lại xuống SQLite trước, để lần sau mở app vẫn còn.
+\item \code{WallpaperService} gửi ảnh qua MethodChannel \code{supercalendar/\allowbreak{}wallpaper}; phía Kotlin dùng \code{WallpaperManager} với cờ \code{FLAG\_\allowbreak{}LOCK} để đặt hình nền màn hình khóa và trả về đúng/\allowbreak{}sai.
+\item Khung \textbf{alt}: nếu thành công, lần đầu tiên app hỏi người dùng có muốn bật hình nền tự cập nhật mỗi ngày không (khung \textbf{opt}), sau đó báo ``Wallpaper set''; nếu thất bại thì báo không đặt được hình nền.
+\end{enumerate}
+Trên iOS hệ điều hành không cho ứng dụng tự đổi hình nền, nên ở bước cuối app chỉ lưu ảnh vào thư viện để người dùng tự đặt.
 \section{Thiết kế giao diện}
-Giao diện được thiết kế trên Figma theo phong cách tối giản, pastel, thẻ bo góc. Màn hình không hard-code màu mà lấy từ \code{AppColors}/\allowbreak{}\code{AppTheme} nên đổi theme áp dụng toàn ứng dụng (BR-04). Hình 3.5 và Hình 3.6 là một số màn hình thiết kế.
+Giao diện được thiết kế trên Figma theo phong cách tối giản, pastel, thẻ bo góc. Màn hình không hard-code màu mà lấy từ \code{AppColors}/\allowbreak{}\code{AppTheme} nên đổi theme áp dụng toàn ứng dụng (BR-04). Hình 3.6 và Hình 3.7 là một số màn hình thiết kế.
 
 File thiết kế Figma: \url{https://www.figma.com/design/FH2IgPsg5sSVkxorK9NEXR/SuperCalendar}
 
@@ -643,8 +672,9 @@ path, path\_\allowbreak{}provider & \textasciicircum{}1.9.1, \textasciicircum{}2
 flutter\_\allowbreak{}local\_\allowbreak{}notifications, timezone & \textasciicircum{}22.3.2, \textasciicircum{}0.11.1 & Reminder, action, Lock Screen notification \\ \hline
 image\_\allowbreak{}picker, gal, file\_\allowbreak{}picker & \textasciicircum{}1.2.4, \textasciicircum{}2.3.3, 10.3.10 & Chọn ảnh nền, lưu ảnh vào thư viện, chọn file sao lưu \\ \hline
 device\_\allowbreak{}info\_\allowbreak{}plus, device\_\allowbreak{}frame & \textasciicircum{}11.0.0, \textasciicircum{}1.2.0 & Nhận dạng thiết bị, khung xem trước màn hình \\ \hline
-firebase\_\allowbreak{}core, firebase\_\allowbreak{}auth, cloud\_\allowbreak{}firestore, google\_\allowbreak{}sign\_\allowbreak{}in & \textasciicircum{}5.2.0, \textasciicircum{}7.1.0, \textasciicircum{}7.2.0, \textasciicircum{}7.2.0 & Đăng nhập Google (tùy chọn) \\ \hline
-lucide\_\allowbreak{}icons\_\allowbreak{}flutter, cupertino\_\allowbreak{}icons & \textasciicircum{}3.1.25, \textasciicircum{}1.0.8 & Bộ icon \\ \hline
+firebase\_\allowbreak{}core, firebase\_\allowbreak{}auth, google\_\allowbreak{}sign\_\allowbreak{}in & \textasciicircum{}5.2.0, \textasciicircum{}7.1.0, \textasciicircum{}7.2.0 & Đăng nhập Google (tùy chọn) \\ \hline
+lucide\_\allowbreak{}icons\_\allowbreak{}flutter & \textasciicircum{}3.1.25 & Bộ icon \\ \hline
+android\_\allowbreak{}intent\_\allowbreak{}plus & \textasciicircum{}6.1.0 & Mở các trang cài đặt của Android \\ \hline
 flutter\_\allowbreak{}lints (dev) & \textasciicircum{}6.0.0 & Quy tắc phân tích tĩnh \\ \hline
 \caption{Thư viện chính trong pubspec.yaml}\\
 \end{longtable}
@@ -652,7 +682,7 @@ flutter\_\allowbreak{}lints (dev) & \textasciicircum{}6.0.0 & Quy tắc phân t�
 Phiên bản ứng dụng \code{1.\allowbreak{}0.\allowbreak{}0+1}, \code{applicationId} \code{com.\allowbreak{}supercalendar.\allowbreak{}app}, \code{minSdk}/\allowbreak{}\code{targetSdk} theo cấu hình Flutter. Quyền khai báo trong \code{AndroidManifest.\allowbreak{}xml}: \code{READ\_\allowbreak{}CALENDAR}, \code{POST\_\allowbreak{}NOTIFICATIONS}, \code{SCHEDULE\_\allowbreak{}EXACT\_\allowbreak{}ALARM}, \code{USE\_\allowbreak{}EXACT\_\allowbreak{}ALARM}, \code{RECEIVE\_\allowbreak{}BOOT\_\allowbreak{}COMPLETED}, \code{SET\_\allowbreak{}WALLPAPER}, \code{WRITE\_\allowbreak{}EXTERNAL\_\allowbreak{}STORAGE}.
 
 \section{Cấu trúc thư mục}
-Thư mục \code{lib/\allowbreak{}} có 99 file Dart (khoảng 25.300 dòng), \code{android/\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{}/\allowbreak{}kotlin} có 5 file Kotlin (734 dòng).
+Thư mục \code{lib/\allowbreak{}} có 103 file Dart (khoảng 26.700 dòng), \code{android/\allowbreak{}.\allowbreak{}.\allowbreak{}.\allowbreak{}/\allowbreak{}kotlin} có 6 file Kotlin (1.139 dòng).
 
 \begin{figure}[H]
 \begin{Verbatim}[frame=single,fontsize=\footnotesize,breaklines,breakanywhere,tabsize=2,rulecolor=\color{gray},fillcolor=\color{codebg}]
@@ -676,8 +706,8 @@ lib/
     └── vip/           # VIP, Paywall, Template Studio, Purchase
 android/app/src/main/kotlin/com/example/flutter_application/
     MainActivity.kt, BootReceiver.kt, SystemCalendarQuery.kt,
-    DailyWallpaper.kt, DailyWallpaperJob.kt
-docs/  design/  tool/  .github/workflows/
+    DailyWallpaper.kt, DailyWallpaperJob.kt, LockNotification.kt
+test/  design/  tool/  .github/workflows/
 \end{Verbatim}
 \caption{Cấu trúc thư mục dự án}
 \end{figure}
@@ -763,11 +793,11 @@ flutter build apk --release
 \begin{itemize}
 \item Lần mở đầu hiện Onboarding: nhập tên, có thể bật "Start with sample data" (\code{seed\_\allowbreak{}data.\allowbreak{}dart}).
 \item Ký bản release: tạo \code{android/\allowbreak{}key.\allowbreak{}properties} trỏ tới keystore (không đưa lên Git); thiếu file thì dùng debug key.
-\item Firebase/\allowbreak{}Google Sign-In: cấu hình theo \code{docs/\allowbreak{}FIREBASE\_\allowbreak{}SETUP.\allowbreak{}md} (SHA-1 của từng máy phát triển).
+\item Firebase/\allowbreak{}Google Sign-In: thêm SHA-1 của từng máy phát triển vào project Firebase và build với \code{--dart-define=USE\_\allowbreak{}FIREBASE=true}.
 \item iOS: workflow \code{dart.\allowbreak{}yml} build IPA chưa ký (\code{--no-codesign}) và đăng lên GitHub Releases; cần ký trước khi cài.
 \end{itemize}
 \section{Tích hợp liên tục (CI)}
-Workflow \code{checks.\allowbreak{}yml} chạy trên mỗi pull request và push lên \code{main}: cài Flutter 3.50.0, \code{flutter pub get --enforce-lockfile}, kiểm tra cấu hình iOS (\code{tool/\allowbreak{}check\_\allowbreak{}ios\_\allowbreak{}configuration.\allowbreak{}py}), \code{flutter analyze --no-fatal-infos}. Workflow \code{dart.\allowbreak{}yml} (chạy tay) build IPA iPhone trên macOS.
+Workflow \code{checks.\allowbreak{}yml} chạy trên mỗi pull request và push lên \code{main}: cài Flutter 3.50.0, \code{flutter pub get --enforce-lockfile}, kiểm tra cấu hình iOS (\code{tool/\allowbreak{}check\_\allowbreak{}ios\_\allowbreak{}configuration.\allowbreak{}py}), \code{flutter analyze --no-fatal-infos}. Workflow \code{dart.\allowbreak{}yml} (chạy tay) build IPA iPhone trên macOS. Workflow \code{mobile-release.\allowbreak{}yml} chạy \code{flutter test} rồi build cả APK và IPA, đăng lên GitHub Releases (bản v2.0.1 là bản dùng để demo).
 
 \section{Demo ứng dụng}
 Ứng dụng được demo trên Android Emulator \textbf{Pixel 4, Android 13 (API 33)}.
@@ -911,8 +941,8 @@ Workflow \code{checks.\allowbreak{}yml} chạy trên mỗi pull request và push
 \chapter{KIỂM THỬ VÀ KẾT QUẢ}
 \section{Phương pháp kiểm thử}
 \begin{itemize}
-\item \textbf{Kiểm thử tự động: }unit test và widget test trong thư mục \code{test/\allowbreak{}}, chạy không cần thiết bị, dùng \code{MemoryDocumentStore} và các service giả (\code{NoopNotificationService}, \code{FakeSystemCalendarService}). Tên test ghi mã FR/\allowbreak{}AC tương ứng, ví dụ "AC-17: tapping the last workout completes the goal".
-\item \textbf{Tích hợp liên tục: }workflow \code{checks.\allowbreak{}yml} trên GitHub Actions chạy cho mỗi push lên \code{main} và mỗi Pull Request: cài Flutter 3.50.0, \code{flutter pub get --enforce-lockfile}, kiểm tra cấu hình iOS, \code{flutter analyze --no-fatal-infos}.
+\item \textbf{Kiểm thử tự động: }unit test và widget test trong thư mục \code{test/\allowbreak{}}, chạy không cần thiết bị, thay SQLite bằng một DocumentStore lưu trong bộ nhớ và dùng \code{NoopNotificationService}. Tên test ghi mã FR/\allowbreak{}AC tương ứng, ví dụ "FR-19: task completed TODAY is included".
+\item \textbf{Tích hợp liên tục: }workflow \code{checks.\allowbreak{}yml} trên GitHub Actions chạy cho mỗi push lên \code{main} và mỗi Pull Request: cài Flutter 3.50.0, \code{flutter pub get --enforce-lockfile}, kiểm tra cấu hình iOS, \code{flutter analyze --no-fatal-infos}. Workflow \code{mobile-release.\allowbreak{}yml} chạy thêm \code{flutter test}, rồi build APK và IPA đăng lên GitHub Releases.
 \item \textbf{Kiểm thử thủ công: }dành cho các chức năng phụ thuộc hệ điều hành mà test tự động không kiểm tra được, như notification, thao tác trên notification và khởi động lại thiết bị.
 \end{itemize}
 \section{Kết quả kiểm thử tự động}
@@ -924,10 +954,8 @@ Workflow \code{checks.\allowbreak{}yml} chạy trên mỗi pull request và push
 \hline
 \rowcolor{headblue} \textbf{Lệnh} & \textbf{Kết quả} & \textbf{Ghi chú} \\ \hline
 \endhead
-\code{flutter analyze --no-fatal-infos} & 0 error, 0 warning, 92 info & Info chủ yếu là \code{curly\_\allowbreak{}braces\_\allowbreak{}in\_\allowbreak{}flow\_\allowbreak{}control\_\allowbreak{}structures} \\ \hline
-\code{flutter test} & 176/\allowbreak{}176 pass & 17 file \code{*\_\allowbreak{}test.\allowbreak{}dart}, 160 khai báo \code{test}/\allowbreak{}\code{testWidgets} (một số sinh trong vòng lặp) \\ \hline
-\code{flutter test test/\allowbreak{}system\_\allowbreak{}audit\_\allowbreak{}probes.\allowbreak{}dart} & 23/\allowbreak{}23 pass & chỉ 6/\allowbreak{}23 pass $\rightarrow$ các lỗi audit đã được sửa \\ \hline
-0 test lỗi & Không còn test lỗi & toàn bộ 176 test pass. \\ \hline
+\code{flutter analyze --no-fatal-infos} & 0 error, 0 warning, 25 info & Info chủ yếu là \code{curly\_\allowbreak{}braces\_\allowbreak{}in\_\allowbreak{}flow\_\allowbreak{}control\_\allowbreak{}structures} \\ \hline
+\code{flutter test} & 16/\allowbreak{}16 pass & 4 file \code{*\_\allowbreak{}test.\allowbreak{}dart}, chạy ngày 05/\allowbreak{}12/\allowbreak{}2026 \\ \hline
 \caption{Kết quả kiểm thử tự động}\\
 \end{longtable}
 }
@@ -939,14 +967,12 @@ Workflow \code{checks.\allowbreak{}yml} chạy trên mỗi pull request và push
 \hline
 \rowcolor{headblue} \textbf{Nhóm chức năng} & \textbf{File test} & \textbf{Số test} \\ \hline
 \endhead
-Calendar, Event, Habit, Goal & \code{calendar\_\allowbreak{}test.\allowbreak{}dart} & 14 \\ \hline
-To-do, Notes, Notification & \code{person2\_\allowbreak{}todo\_\allowbreak{}note\_\allowbreak{}notification\_\allowbreak{}test.\allowbreak{}dart}, \code{todo\_\allowbreak{}note\_\allowbreak{}test.\allowbreak{}dart} & 44 \\ \hline
-Settings, Theme, VIP, Template & \code{settings\_\allowbreak{}vip\_\allowbreak{}test.\allowbreak{}dart}, \code{person3\_\allowbreak{}backend\_\allowbreak{}test.\allowbreak{}dart} & 31 \\ \hline
-Edit Your Screen, Lock Screen, hình nền & \code{device\_\allowbreak{}frame\_\allowbreak{}test.\allowbreak{}dart}, \code{editor\_\allowbreak{}reminder\_\allowbreak{}usability\_\allowbreak{}test.\allowbreak{}dart}, \code{wallpaper\_\allowbreak{}dimensions\_\allowbreak{}test.\allowbreak{}dart}, \code{daily\_\allowbreak{}wallpaper\_\allowbreak{}test.\allowbreak{}dart}, \code{background\_\allowbreak{}photo\_\allowbreak{}test.\allowbreak{}dart} & 39 \\ \hline
-Tích hợp, khởi động, độ tin cậy dữ liệu & \code{app\_\allowbreak{}features\_\allowbreak{}test.\allowbreak{}dart}, \code{app\_\allowbreak{}smoke\_\allowbreak{}test.\allowbreak{}dart}, \code{logic\_\allowbreak{}regression\_\allowbreak{}test.\allowbreak{}dart}, \code{local\_\allowbreak{}data\_\allowbreak{}reliability\_\allowbreak{}test.\allowbreak{}dart}, \code{startup\_\allowbreak{}states\_\allowbreak{}test.\allowbreak{}dart} & 38 \\ \hline
-Firebase, iOS & \code{firebase\_\allowbreak{}auth\_\allowbreak{}test.\allowbreak{}dart}, \code{ios\_\allowbreak{}preparation\_\allowbreak{}test.\allowbreak{}dart} & 10 \\ \hline
-\textbf{Tổng} & 17 file & \textbf{176} \\ \hline
-\caption{Phân bố 176 test tự động theo nhóm chức năng}\\
+Lock Screen notification: danh sách task, tick/bỏ tick (FR-19, AC-38) & \code{lock\_\allowbreak{}notification\_\allowbreak{}test.\allowbreak{}dart} & 13 \\ \hline
+Pixel pet trên Home & \code{pixel\_\allowbreak{}pet\_\allowbreak{}flow\_\allowbreak{}test.\allowbreak{}dart} & 1 \\ \hline
+Template Studio: font, màu widget, publish preset & \code{studio\_\allowbreak{}font\_\allowbreak{}color\_\allowbreak{}test.\allowbreak{}dart} & 1 \\ \hline
+Template Studio: ảnh nền và bố cục khi áp template & \code{studio\_\allowbreak{}layout\_\allowbreak{}photo\_\allowbreak{}test.\allowbreak{}dart} & 1 \\ \hline
+\textbf{Tổng} & 4 file & \textbf{16} \\ \hline
+\caption{Phân bố 16 test tự động theo file}\\
 \end{longtable}
 }
 \section{Kiểm thử thủ công các chức năng hệ thống}
@@ -970,9 +996,23 @@ Chế độ ghi Quick Note (FR-20.03) & Settings $\rightarrow$ Lock Screen $\rig
 \caption{Kết quả kiểm thử thủ công}\\
 \end{longtable}
 }
-Đăng nhập Google qua Firebase được nhóm xác nhận thành công trên Android, Web (Chrome) và iPhone. Phần tự động có \code{firebase\_\allowbreak{}auth\_\allowbreak{}test.\allowbreak{}dart} dùng repository giả; các test này không thay cho việc đăng nhập OAuth thật.
+Đăng nhập Google qua Firebase được nhóm xác nhận thành công trên Android, Web (Chrome) và iPhone. Phần này nhóm kiểm tra bằng tay, hiện chưa có test tự động cho đăng nhập.
 
 \section{So sánh thiết kế và thực tế}
+Hình 5.1 đặt màn hình Edit Your Screen trong Figma cạnh bản chạy thật. Bố cục, màu pastel, phông chữ và thẻ bo góc giữ đúng thiết kế. Chỗ khác lớn nhất là màn hình khóa: Android không cho ứng dụng vẽ trực tiếp lên màn hình khóa nên nhóm thay bằng thông báo màn hình khóa kết hợp ảnh nền xuất từ editor.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.40\linewidth}\centering
+\includegraphics[height=0.40\textheight,keepaspectratio]{images/hinh45.png}
+\\[2pt]{\small \textit{(a) Thiết kế Figma}}
+\end{minipage}\hspace{0.5cm}
+\begin{minipage}[t]{0.40\linewidth}\centering
+\includegraphics[height=0.40\textheight,keepaspectratio]{images/hinh46.png}
+\\[2pt]{\small \textit{(b) Bản chạy thực tế}}
+\end{minipage}
+\caption{Edit Your Screen: thiết kế và thực tế}
+\end{figure}
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.137\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.262\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.413\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.188\linewidth-2\tabcolsep\relax}|}
 \hline
@@ -997,21 +1037,39 @@ Ngoài đặc tả & Không có & Đăng nhập Google (Firebase), sao lưu/\all
 \end{longtable}
 }
 \section{Đánh giá so với mục tiêu}
-Các nhóm chức năng chính của Prototype đã có triển khai; Marketplace được hoãn theo đặc tả. FR-18 và FR-20 đã được kiểm thử thủ công đạt: Quick Note khi tiến trình đã tắt, reminder sau reboot, nút Done trên notification, xóa event có reminder và chế độ Append/\allowbreak{}Replace (Bảng 5.3). Dữ liệu cục bộ được kiểm tra bằng test. Các NFR hiệu năng chưa được đo đầy đủ; chưa kết luận toàn bộ mục tiêu đã đạt.
+Tóm tắt số liệu: 16/\allowbreak{}16 test tự động pass, \code{flutter analyze} không có error và warning, 7/\allowbreak{}7 ca kiểm thử thủ công đạt, hoàn thành 21/\allowbreak{}22 yêu cầu chức năng (FR-17 Marketplace để giai đoạn sau). Bảng 5.5 so sánh với những mục tiêu nhóm đặt ra lúc đầu.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.28\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.54\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}|}
+\hline
+\rowcolor{headblue} \textbf{Mục tiêu ban đầu} & \textbf{Kết quả hiện tại} & \textbf{Đánh giá} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headblue} \textbf{Mục tiêu ban đầu} & \textbf{Kết quả hiện tại} & \textbf{Đánh giá} \\ \hline
+\endhead
+Chạy tốt trên Android và iOS & \textbf{Android:} chạy đủ tính năng. \textbf{iOS:} mới build được; chưa có hình nền tự cập nhật hằng ngày, chưa tự đặt hình nền (chỉ lưu ảnh để người dùng tự đặt), chưa tick task được trên màn hình khóa. & Đạt một phần \\ \hline
+Quick Note ghi âm (thầy góp ý thêm) & Mới có Quick Note gõ chữ trên thanh thông báo & Chưa đạt \\ \hline
+Chụp lịch viết tay $\rightarrow$ tạo task & Nhóm đã thử làm nhưng chưa chạy được & Chưa đạt \\ \hline
+Thanh toán VIP thật & Chỉ có luồng thanh toán giả lập (mock) & Chưa đạt \\ \hline
+Đồng bộ cloud qua Firestore & Dữ liệu chỉ lưu SQLite trên máy; Firebase mới dùng để đăng nhập & Chưa đạt \\ \hline
+\caption{So sánh kết quả với mục tiêu ban đầu}\\
+\end{longtable}
+}
+Các chức năng cơ bản còn lại (lịch, sự kiện lặp, to-do, ghi chú, Habit, Goal, nhắc việc, Theme, Edit Your Screen) đã hoàn thành. Các yêu cầu hiệu năng NFR-01 đến NFR-03 nhóm chưa đo.
 
 \chapter{ĐIỂM SÁNG TẠO VÀ ĐIỂM MỚI}
 \begin{itemize}
 \item \textbf{Màn hình khóa làm trung tâm: }thay vì ép widget lên lock screen (Android không cho phép), nhóm kết hợp ongoing notification có ô tick trên từng task (gạch ngang khi xong, chạm lại để bỏ tick) và nút Add task, Quick Note nhập bằng RemoteInput và ảnh nền màn hình khóa chứa lịch 7 ngày.
 \item \textbf{Hình nền tự cập nhật mỗi ngày: }Kotlin \code{DailyWallpaperJob} dùng JobScheduler khởi động một Flutter engine ngắn (\code{dailyWallpaperMain}) để vẽ lại ảnh nền bằng cùng thiết kế đã lưu, chỉ hỏi người dùng sau lần đặt hình nền thủ công.
-\item \textbf{Một nguồn dữ liệu cho nhiều isolate: }notification action ghi DB từ background isolate rồi báo UI isolate qua \code{IsolateNameServer} để tải lại – đúng nguyên tắc "một dữ liệu, nhiều giao diện".
+\item \textbf{Một nguồn dữ liệu cho nhiều isolate: }notification action ghi DB từ background isolate rồi báo UI isolate qua \code{IsolateNameServer} để tải lại, nên app và thông báo luôn thấy cùng một dữ liệu.
 \item \textbf{Document store gọn: }một interface 4 hàm cho cả SQLite, Web (WASM) và bộ nhớ (test), migration chỉ thêm bảng.
-\item \textbf{Truy vết yêu cầu đến test: }mỗi FR có AC dạng Given–When–Then; tên test ghi mã AC; CI chạy cả bộ test chẩn đoán.
+\item \textbf{Truy vết yêu cầu đến test: }mỗi FR có AC dạng Given–When–Then; tên test ghi mã FR/\allowbreak{}AC; workflow \code{mobile-release.\allowbreak{}yml} chạy toàn bộ test trước khi build bản phát hành.
 \item \textbf{VIP gating tập trung: }mọi chức năng Premium đi qua \code{canAccess(VipFeature)}; downgrade tự khóa lại theme/\allowbreak{}layout.
 \item \textbf{Đa ngôn ngữ tự viết: }\code{tr()}/\allowbreak{}\code{trf()} với khóa là câu tiếng Anh, chuyển Anh–Việt tức thì không cần package.
 \end{itemize}
 \chapter{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
 \section{Kết luận}
-Nhóm đã xây dựng Prototype SuperCalendar bằng Flutter với đủ các nhóm chức năng Plan – Do – Personalize – See it first: lịch tháng/\allowbreak{}tuần, event lặp, goal, habit, to-do, ghi chú, notification có thao tác nhanh, màn hình khóa, cá nhân hóa giao diện và mô phỏng VIP. Mã nguồn có kiến trúc phân lớp rõ ràng, 176 test pass. Ngoài phạm vi ban đầu, nhóm tích hợp thêm đăng nhập Google qua Firebase. Qua đồ án, các thành viên nắm được quy trình đặc tả – thiết kế – lập trình – kiểm thử và cách tích hợp Flutter với Android native.
+Nhóm đã xây dựng Prototype SuperCalendar bằng Flutter với các nhóm chức năng chính: lịch tháng/\allowbreak{}tuần, event lặp, goal, habit, to-do, ghi chú, notification có thao tác nhanh, màn hình khóa, cá nhân hóa giao diện và mô phỏng VIP. Mã nguồn có kiến trúc phân lớp rõ ràng, 16 test tự động pass. Ngoài phạm vi ban đầu, nhóm tích hợp thêm đăng nhập Google qua Firebase. Qua đồ án, các thành viên nắm được quy trình đặc tả – thiết kế – lập trình – kiểm thử và cách tích hợp Flutter với Android native.
 
 \section{Hạn chế}
 \begin{itemize}
@@ -1020,16 +1078,20 @@ Nhóm đã xây dựng Prototype SuperCalendar bằng Flutter với đủ các n
 \item Các chức năng notification mới được kiểm thử thủ công trên emulator Android 13; chưa kiểm thử trên điện thoại thật và trên nhiều phiên bản Android.
 \item Sau khi khởi động lại thiết bị, reminder vẫn hiện đúng giờ nhưng notification màn hình khóa và Quick Note chỉ hiện lại khi người dùng mở ứng dụng.
 \item Các yêu cầu hiệu năng (NFR-01 $\rightarrow$ NFR-03) chưa được đo.
-\item Bản iOS mới được build và chạy thử, chưa kiểm thử đầy đủ chức năng.
+\item Bản iOS mới build được: chưa có hình nền tự cập nhật hằng ngày, chưa tự đặt hình nền, thông báo màn hình khóa chưa tick được task.
+\item Chưa có Quick Note ghi âm và chức năng chụp lịch viết tay để tạo task.
 \item Document store nạp toàn bộ collection vào bộ nhớ, có thể chậm khi dữ liệu lớn.
 \end{itemize}
 \section{Hướng phát triển}
 \begin{itemize}
-\item Gắn Firebase Authentication với dữ liệu, đồng bộ qua Cloud Firestore và áp dụng quy tắc bảo mật theo người dùng.
-\item Tích hợp Google Play Billing cho VIP/\allowbreak{}Template, xác minh giao dịch phía server.
-\item Template Marketplace: publish, tìm kiếm, mua và đánh giá template (FR-17).
-\item Widget màn hình chính Android (App Widget) và hoàn thiện bản iOS.
-\item Kiểm thử trên thiết bị thật và bổ sung đo hiệu năng tự động.
+\item \textbf{Dữ liệu:} đồng bộ qua Cloud Firestore để dùng trên nhiều máy.
+\item \textbf{Tài khoản:} mỗi tài khoản Google có một vùng dữ liệu riêng, áp dụng quy tắc bảo mật theo người dùng.
+\item \textbf{Thanh toán:} dùng Google Play Billing cho VIP và Template, xác minh giao dịch ở server.
+\item \textbf{iOS:} tự đặt hình nền, hình nền hằng ngày, tick task trên màn hình khóa.
+\item \textbf{Quick Note:} ghi âm ngay trên thanh thông báo.
+\item \textbf{Nhập lịch:} chụp ảnh lịch viết tay để tự tạo task.
+\item \textbf{Marketplace (FR-17):} creator đăng bán template, chia doanh thu.
+\item Kiểm thử trên điện thoại thật và đo hiệu năng.
 \end{itemize}
 \chapter*{TÀI LIỆU THAM KHẢO}
 \addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
