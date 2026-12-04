@@ -296,6 +296,12 @@ class AppState extends ChangeNotifier {
           ? settings.typography
           : null,
     );
+    final font = AppTheme.current.font;
+    if (font != null) {
+      unawaited(font.load().catchError((Object error) {
+        debugPrint('Could not restore template font: $error');
+      }));
+    }
     themeRevision.value++;
   }
 
@@ -398,6 +404,7 @@ class AppState extends ChangeNotifier {
   bool applyTemplate(Template template) {
     if (!ownsTemplate(template)) return false;
     templates.saveTheme(template.themeData);
+    account.updateSettings((s) => s.typography = null);
     selectTheme(template.themeData.id);
     return true;
   }

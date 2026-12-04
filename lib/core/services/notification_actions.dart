@@ -25,6 +25,7 @@ Future<bool> handleNotificationAction({
   required String? actionId,
   required String? payload,
   String? input,
+  Future<void> Function()? onQuickNoteSaved,
   DateTime Function()? clock,
 }) async {
   final now = clock ?? DateTime.now;
@@ -47,6 +48,9 @@ Future<bool> handleNotificationAction({
         return false;
       }
       await notes.flush();
+      if (!account.settings.lockScreenHideDetails) {
+        await onQuickNoteSaved?.call();
+      }
       await notifications.showQuickNoteNotification(
         account.settings.lockScreenHideDetails ? '' : notes.quickText,
       );

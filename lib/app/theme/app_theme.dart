@@ -16,7 +16,7 @@ ThemeData buildAppTheme() {
   return ThemeData(
     colorScheme: scheme,
     fontFamily: AppText.family,
-    scaffoldBackgroundColor: AppColors.background,
+    scaffoldBackgroundColor: AppTheme.current.backgroundPhoto == null ? AppColors.background : Colors.transparent,
     splashFactory: InkSparkle.splashFactory,
     textSelectionTheme: TextSelectionThemeData(cursorColor: AppColors.primary),
     snackBarTheme: SnackBarThemeData(

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -40,6 +41,53 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
   ];
 
   static const _estimates = [15, 30, 45, 60, 120];
+  bool _confirmingDiscard = false;
+
+  bool get _hasUnsavedChanges {
+    final task = widget.task;
+    return _title.text.trim() != task.title.trim() ||
+        _notes.text.trim() != task.description.trim() ||
+        _completed != task.completed ||
+        _dueDate != task.dueDate ||
+        _dueTime != task.dueTime ||
+        _priority != task.priority ||
+        _reminder != task.reminderMinutes ||
+        _repeat != task.repeat ||
+        _category != task.category ||
+        _estimate != task.estimateMinutes ||
+        _color != task.colorIndex ||
+        !listEquals(_tags, task.tags) ||
+        !listEquals(
+          _subtasks.map((subtask) => (subtask.title, subtask.done)).toList(),
+          task.subtasks.map((subtask) => (subtask.title, subtask.done)).toList(),
+        );
+  }
+
+  Future<void> _confirmDiscard() async {
+    if (_confirmingDiscard) return;
+    _confirmingDiscard = true;
+    try {
+      final discard = await showDialog<bool>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: Text(tr('Discard task changes?')),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: Text(tr('Keep editing')),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              child: Text(tr('Discard')),
+            ),
+          ],
+        ),
+      );
+      if (mounted && discard == true) Navigator.of(context).pop();
+    } finally {
+      _confirmingDiscard = false;
+    }
+  }
 
   @override
   void dispose() {
@@ -105,17 +153,21 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
       options: options,
       current: current,
     );
-    if (picked != null) setState(() => onPicked(picked));
+    if (mounted && picked != null) setState(() => onPicked(picked));
   }
 
   Future<void> _chooseReminder() async {
     final picked = await pickReminder(context, _reminder);
-    if (picked != null) setState(() => _reminder = picked < 0 ? null : picked);
+    if (mounted && picked != null) {
+      setState(() => _reminder = picked < 0 ? null : picked);
+    }
   }
 
   Future<void> _addTag() async {
     final tag = await promptText(context, title: 'Add tag', hint: 'Tag name');
-    if (tag != null && tag.isNotEmpty) setState(() => _tags.add(tag));
+    if (mounted && tag != null && tag.isNotEmpty) {
+      setState(() => _tags.add(tag));
+    }
   }
 
   Future<void> _addSubtask() async {
@@ -124,7 +176,7 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
       title: 'Add subtask',
       hint: 'Subtask title',
     );
-    if (title != null && title.isNotEmpty) {
+    if (mounted && title != null && title.isNotEmpty) {
       setState(() => _subtasks.add(Subtask(title)));
     }
   }
@@ -173,13 +225,21 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
     final app = AppScope.of(context);
     final doneCount = _subtasks.where((s) => s.done).length;
     final tagColors = [AppColors.primarySoft, AppColors.blue];
-    return Scaffold(
+    final page = Scaffold(
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        backgroundColor: AppColors.background,
+        scrolledUnderElevation: 0,
+        titleSpacing: 18,
+        title: TopBar(
+          title: 'Task details',
+          trailing: TopBarAction(label: 'Save', onTap: _save),
+        ),
+      ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(18, 10, 18, 24),
           children: [
-            const TopBar(title: 'Task details'),
-            const SizedBox(height: 10),
             AppCard(
               padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
               borderColor: AppColors.primary,
@@ -292,7 +352,10 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
                   AppCard(
                     shadow: false,
                     borderColor: Colors.transparent,
-                    padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 12,
+                    ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -301,8 +364,8 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
                         ColorDots(
                           colors: AppColors.accents,
                           index: _color,
-                          size: 12,
-                          spacing: 6,
+                          size: 24,
+                          spacing: 8,
                           onChanged: (i) => setState(() => _color = i),
                         ),
                       ],
@@ -427,6 +490,17 @@ class _TaskDetailScreenState extends State<TaskDetailScreen> {
             ),
           ],
         ),
+      ),
+    );
+    return ListenableBuilder(
+      listenable: Listenable.merge([_title, _notes]),
+      child: page,
+      builder: (context, child) => PopScope<void>(
+        canPop: !_hasUnsavedChanges,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop && _hasUnsavedChanges) unawaited(_confirmDiscard());
+        },
+        child: child!,
       ),
     );
   }

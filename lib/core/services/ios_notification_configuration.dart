@@ -50,7 +50,7 @@ DarwinInitializationSettings iosNotificationConfiguration() =>
           actions: [
             DarwinNotificationAction.text(
               NotificationActions.saveNote,
-              tr('Save note'),
+              tr('Write note'),
               buttonTitle: tr('Save note'),
               placeholder: tr('Type a note…'),
             ),

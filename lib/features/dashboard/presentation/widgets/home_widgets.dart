@@ -1,3 +1,5 @@
+import 'package:flutter_application/app/theme/app_theme_data.dart';
+import 'package:flutter_application/core/widgets/pixel_pet.dart';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -63,6 +65,14 @@ class HomeWidgetActions {
   final VoidCallback? onSaveSnapshot;
 }
 
+/// Older templates stored palette indices; new custom colors are opaque ARGB.
+Color? studioWidgetColor(int? value) {
+  if (value == null) return null;
+  if (value >= 0 && value < 5) return AppColors.accentSurface(value);
+  if (value == 5) return AppColors.note;
+  return Color(value);
+}
+
 /// Builds the dashboard widget for a layout [type].
 Widget buildHomeWidget(
   String type, {
@@ -86,14 +96,19 @@ class HomeWidgetGrid extends StatelessWidget {
     super.key,
     required this.layout,
     this.actions = const HomeWidgetActions(),
+    this.previewTheme,
   });
 
   final ScreenLayout layout;
   final HomeWidgetActions actions;
+  final AppThemeData? previewTheme;
 
   @override
   Widget build(BuildContext context) {
-    if (layout.visibleItems.isEmpty) {
+    final theme = previewTheme ?? AppScope.of(context).selectedTheme;
+    final columns = theme.homeColumns;
+    final studioLayout = columns == 1 || columns == 2;
+    if (!studioLayout && layout.visibleItems.isEmpty) {
       return const EmptyState(
         icon: LucideIcons.layoutGrid,
         message:
@@ -102,28 +117,45 @@ class HomeWidgetGrid extends StatelessWidget {
     }
     final items = [...layout.visibleItems]
       ..sort((a, b) => a.y == b.y ? a.x.compareTo(b.x) : a.y.compareTo(b.y));
+    // C2: đọc pet từ theme hiện tại
+    if (studioLayout) {
+      const order = [WidgetType.todo, WidgetType.week, WidgetType.quickNote,
+        WidgetType.snapshot, WidgetType.habits, WidgetType.goals];
+      final types = [...order, if (layout.shows(WidgetType.weather)) WidgetType.weather];
+      final width = ScreenLayout.columns ~/ columns!;
+      items.clear();
+      for (final (index, type) in types.indexed) {
+        final item = layout.items.where((item) => item.type == type).firstOrNull;
+        items.add((item?.copy() ?? LayoutItem.sized(type))
+          ..x = (index % columns) * width
+          ..w = width);
+      }
+    }
     return _ContentGrid(
       items: items,
       children: [
         for (final item in items)
-          CardTint(
-            color: item.color == null
-                ? null
-                : AppColors.accentSurface(item.color!),
-            surface: item.surface ?? CardSurface.soft,
-            child: MediaQuery(
-              data: MediaQuery.of(context).copyWith(
-                textScaler: TextScaler.linear((item.textSize ?? 14) / 14),
-              ),
-              child: LayoutBuilder(
-                builder: (context, constraints) => FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.topLeft,
-                  child: SizedBox(
-                    width: constraints.maxWidth < minCardWidth
-                        ? minCardWidth
-                        : constraints.maxWidth,
-                    child: buildHomeWidget(item.type, actions: actions),
+          // C2: pet overlay bọc ngoài CardTint
+          PetCard(
+            type: item.type == theme.petWidget ? theme.petType : null,
+            placement: theme.petPlacement,
+            child: CardTint(
+              color: studioWidgetColor(theme.widgetColors[item.type]) ?? (item.color == null ? null : AppColors.accentSurface(item.color!)),
+              surface: item.surface ?? CardSurface.soft,
+              child: MediaQuery(
+                data: MediaQuery.of(context).copyWith(
+                  textScaler: TextScaler.linear((item.textSize ?? 14) / 14),
+                ),
+                child: LayoutBuilder(
+                  builder: (context, constraints) => FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.topLeft,
+                    child: SizedBox(
+                      width: constraints.maxWidth < minCardWidth
+                          ? minCardWidth
+                          : constraints.maxWidth,
+                      child: buildHomeWidget(item.type, actions: actions),
+                    ),
                   ),
                 ),
               ),

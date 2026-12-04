@@ -598,9 +598,12 @@ class TopBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        RoundIconButton(
-          icon: close ? LucideIcons.x : LucideIcons.arrowLeft,
-          onTap: () => Navigator.of(context).maybePop(),
+        Tooltip(
+          message: tr(close ? 'Close' : 'Back'),
+          child: RoundIconButton(
+            icon: close ? LucideIcons.x : LucideIcons.arrowLeft,
+            onTap: () => Navigator.of(context).maybePop(),
+          ),
         ),
         Expanded(
           child: Center(

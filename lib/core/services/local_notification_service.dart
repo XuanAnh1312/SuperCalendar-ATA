@@ -10,6 +10,7 @@ import 'package:timezone/timezone.dart' as tz;
 
 import 'package:flutter_application/core/data/sqlite_document_store.dart';
 import 'package:flutter_application/core/data/document_store.dart';
+import 'package:flutter_application/core/services/auto_wallpaper_service.dart';
 import 'package:flutter_application/features/settings_screen/data/user_repository.dart';
 import 'package:flutter_application/features/calendar/data/habit_repository.dart';
 import 'package:flutter_application/core/services/notification_actions.dart';
@@ -53,6 +54,7 @@ Future<void> _handleBackgroundResponse(NotificationResponse response) async {
     actionId: response.actionId,
     payload: response.payload,
     input: response.input,
+    onQuickNoteSaved: AutoWallpaperService.requestQuickNoteRefresh,
   );
   if (changed || response.actionId == NotificationActions.snooze) {
     IsolateNameServer.lookupPortByName(_refreshPortName)?.send(true);
@@ -151,6 +153,7 @@ class LocalNotificationService implements NotificationService {
         actionId: response.actionId,
         payload: response.payload,
         input: response.input,
+        onQuickNoteSaved: AutoWallpaperService.requestQuickNoteRefresh,
       );
       if (changed || response.actionId == NotificationActions.snooze) {
         _onDataChanged?.call();
@@ -822,7 +825,7 @@ class LocalNotificationService implements NotificationService {
   /// The ongoing Quick Note notification (FR-20).
   ///
   /// Shows the current Quick Note text, with a RemoteInput field for editing
-  /// and Save / Open app action buttons (FR-20.02, FR-20.03).
+  /// and Write note / Open app action buttons (FR-20.02, FR-20.03).
   @override
   Future<void> showQuickNoteNotification(String text) async {
     await init();
@@ -835,7 +838,7 @@ class LocalNotificationService implements NotificationService {
         !await hasPermission())
       return;
     final displayText = (settings.lockScreenHideDetails || text.isEmpty)
-        ? tr('Tap to write a quick note')
+        ? tr('Expand to write a quick note')
         : text;
     return _plugin.show(
       id: _quickNoteId,
@@ -868,7 +871,7 @@ class LocalNotificationService implements NotificationService {
           actions: [
             AndroidNotificationAction(
               NotificationActions.saveNote,
-              tr('Save note'),
+              tr('Write note'),
               cancelNotification: false,
               inputs: [
                 AndroidNotificationActionInput(label: tr('Type a note…')),

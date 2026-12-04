@@ -4,7 +4,7 @@ import 'package:flutter_application/app/theme/app_colors.dart';
 import 'package:flutter_application/app/theme/app_theme_data.dart';
 
 abstract final class AppText {
-  static const family = 'Inter';
+  static String get family => AppTheme.current.font?.family ?? 'Inter';
 
   /// Inter text style. The bundled font is variable, so the weight is also
   /// passed as a `wght` variation. The active theme's typography shifts the
