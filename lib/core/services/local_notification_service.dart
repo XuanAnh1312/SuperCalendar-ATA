@@ -10,6 +10,7 @@ import 'package:timezone/timezone.dart' as tz;
 
 import 'package:flutter_application/core/data/sqlite_document_store.dart';
 import 'package:flutter_application/core/data/document_store.dart';
+import 'package:flutter_application/core/services/auto_wallpaper_service.dart';
 import 'package:flutter_application/features/settings_screen/data/user_repository.dart';
 import 'package:flutter_application/features/calendar/data/habit_repository.dart';
 import 'package:flutter_application/core/services/notification_actions.dart';
@@ -53,6 +54,7 @@ Future<void> _handleBackgroundResponse(NotificationResponse response) async {
     actionId: response.actionId,
     payload: response.payload,
     input: response.input,
+    onQuickNoteSaved: AutoWallpaperService.requestQuickNoteRefresh,
   );
   if (changed || response.actionId == NotificationActions.snooze) {
     IsolateNameServer.lookupPortByName(_refreshPortName)?.send(true);
@@ -148,6 +150,7 @@ class LocalNotificationService implements NotificationService {
         actionId: response.actionId,
         payload: response.payload,
         input: response.input,
+        onQuickNoteSaved: AutoWallpaperService.requestQuickNoteRefresh,
       );
       if (changed || response.actionId == NotificationActions.snooze) {
         _onDataChanged?.call();

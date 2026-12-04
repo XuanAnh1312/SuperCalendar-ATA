@@ -26,9 +26,32 @@ object DailyWallpaper {
     fun today(): String = LocalDate.now().toString()
     fun needsRefresh(p: SharedPreferences): Boolean {
         val requested = p.getInt("requestedContentRevision", -1)
+        val handled = p.getLong("handledContentRequestId", -1)
         val changed = requested >= 0 && requested != p.getInt("contentRevision", -1) &&
-            p.getLong("contentRequestId", 0) != p.getLong("handledContentRequestId", -1)
-        return p.getString("updatedDay", null) != today() || changed
+            p.getLong("contentRequestId", 0) != handled
+        val quickNoteChanged = p.getLong("quickNoteRequestId", 0) > handled.coerceAtLeast(0)
+        return p.getString("updatedDay", null) != today() || changed || quickNoteChanged
+    }
+
+    fun quickNoteSaved(context: Context) {
+        synchronized(lock) {
+            val p = prefs(context)
+            if (!p.getBoolean("enabled", false)) return
+            val layout = p.getString("layout", null) ?: return
+            val items = JSONObject(layout).optJSONArray("items") ?: return
+            val showsQuickNote = (0 until items.length()).any { index ->
+                val item = items.optJSONObject(index)
+                item?.optString("type") == "quick_note" && item.optBoolean("visible", true)
+            }
+            if (!showsQuickNote) return
+
+            // The worker acknowledges the request ID captured before it reads SQLite.
+            // A save during a render therefore remains pending for the next job.
+            val requestId = p.getLong("contentRequestId", 0) + 1
+            check(p.edit().putLong("contentRequestId", requestId)
+                .putLong("quickNoteRequestId", requestId).commit())
+            catchUp(context)
+        }
     }
     fun status(context: Context): Map<String, Any?> {
         val p = prefs(context)
@@ -99,7 +122,7 @@ object DailyWallpaper {
                             prefs(context).edit().putString("layout", layout.toString()).putInt("width", width).putInt("height", height)
                                 .putString("generation", UUID.randomUUID().toString()).putString("updatedDay", today())
                                 .putInt("contentRevision", call.argument<Int>("contentRevision") ?: -1)
-                                .remove("requestedContentRevision").remove("handledContentRequestId")
+                                .remove("requestedContentRevision").remove("handledContentRequestId").remove("quickNoteRequestId")
                                 .putLong("updatedAt", System.currentTimeMillis()).putInt("wallpaperId", id).remove("error").commit()
                             cancel(context); schedule(context)
                         }
@@ -136,6 +159,18 @@ object DailyWallpaper {
                     else -> result.notImplemented()
                 }
             } catch(e: Exception) { result.error("daily_wallpaper", e.message, null) }
+        }
+    }
+}
+
+/** Accepts the save signal from the notification engine without starting an Activity. */
+class QuickNoteWallpaperReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action != "${context.packageName}.QUICK_NOTE_SAVED") return
+        try {
+            DailyWallpaper.quickNoteSaved(context)
+        } catch (error: Exception) {
+            android.util.Log.w("DailyWallpaper", "Could not schedule a Quick Note update", error)
         }
     }
 }

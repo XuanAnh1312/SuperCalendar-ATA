@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:android_intent_plus/android_intent.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -107,6 +108,24 @@ class AutoWallpaperService {
   }
 
   static Future<void> updateNow() => channel.invokeMethod<void>('updateNow');
+
+  /// The notification engine has no Activity to host the wallpaper channel.
+  static Future<void> requestQuickNoteRefresh() async {
+    if (!supportsDailyWallpaper) return;
+    try {
+      await const AndroidIntent(
+        action: 'com.supercalendar.app.QUICK_NOTE_SAVED',
+        package: 'com.supercalendar.app',
+        componentName:
+            'com.example.flutter_application.QuickNoteWallpaperReceiver',
+      ).sendBroadcast();
+    } on PlatformException catch (error) {
+      debugPrint('Could not request a Quick Note wallpaper update: $error');
+    } on MissingPluginException catch (error) {
+      debugPrint('Could not reach the Quick Note wallpaper worker: $error');
+    }
+  }
+
   static Future<void> catchUp({required int contentRevision}) async {
     if (!supportsDailyWallpaper) return;
     try {
