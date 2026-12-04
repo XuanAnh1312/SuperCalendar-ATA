@@ -106,7 +106,7 @@ Tên đề tài: \textbf{SuperCalendar – Ứng dụng di động quản lý l�
 Nguyễn Phạm Xuân Anh & 089306017838 & XuanAnh1312 & \textbf{Nhóm trưởng.}\begin{itemize}[leftmargin=*,nosep,topsep=0pt]\item Lưu trữ SQLite (DocumentStore, Repository)\item Calendar tháng/\allowbreak{}tuần, Event lặp, Habit, Goal, đọc lịch hệ thống\item Đặt hình nền màn hình khóa, hình nền hằng ngày (Kotlin)\item Đăng nhập Google (Firebase), CI/\allowbreak{}CD, build APK và IPA\item Gộp Pull Request, kiểm thử tổng\end{itemize} \\ \hline
 Đoàn Phương Thiên Ân & 079306092350 & doanphuongthienan & \begin{itemize}[leftmargin=*,nosep,topsep=0pt]\item To-do: Quick Add, lọc, kéo thả, subtask, tag\item Notes và Quick Note, Quick Note trên thanh thông báo\item Notification, Reminder, nút Done/\allowbreak{}Snooze\item Notification màn hình khóa có ô tick task\item Soạn slide và thuyết trình\end{itemize} \\ \hline
 Nguyễn Thanh Tuấn & 070206001860 & ngthanhtuann & \begin{itemize}[leftmargin=*,nosep,topsep=0pt]\item Hồ sơ người dùng, Settings, Theme Light/\allowbreak{}Dark\item VIP, Paywall, thanh toán giả lập, Template Studio\item Edit Your Screen: kéo thả widget, nền, phông\item Thiết kế Figma và dựng giao diện theo Figma\item Soạn đặc tả yêu cầu và báo cáo\end{itemize} \\ \hline
-\caption{Thành viên nhóm và vai trò}\\
+\caption{Bảng phân công công việc của các thành viên}\\
 \end{longtable}
 }
 Repository: \textbf{SuperCalendar-ATA} – \url{https://github.com/XuanAnh1312/SuperCalendar-ATA}
@@ -155,15 +155,15 @@ SuperCalendar là ứng dụng productivity viết bằng Flutter/\allowbreak{}D
 \begin{figure}[H]
 \centering
 \begin{minipage}[t]{0.320\linewidth}\centering
-\includegraphics[width=0.70\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh07.jpg}
+\includegraphics[width=0.70\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh07.jpg}
 \\[2pt]{\small \textit{Home}}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.320\linewidth}\centering
-\includegraphics[width=0.70\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh08.jpg}
+\includegraphics[width=0.70\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh08.jpg}
 \\[2pt]{\small \textit{Calendar}}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.320\linewidth}\centering
-\includegraphics[width=0.70\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh09.jpg}
+\includegraphics[width=0.70\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh09.jpg}
 \\[2pt]{\small \textit{Lock Screen}}
 \end{minipage}
 \caption{Ứng dụng SuperCalendar trên Android}
@@ -435,22 +435,22 @@ Hệ thống có ba tác nhân: \textbf{Người dùng}, \textbf{VIP User} (kế
 \begin{figure}[H]
 \centering
 \begin{minipage}[t]{0.480\linewidth}\centering
-\includegraphics[width=0.91\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh10.png}
+\includegraphics[width=0.91\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh10.png}
 \captionof{figure}{Use case – Tài khoản và cài đặt}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.480\linewidth}\centering
-\includegraphics[width=0.86\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh11.png}
+\includegraphics[width=0.86\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh11.png}
 \captionof{figure}{Use case – Lịch và sự kiện}
 \end{minipage}
 \end{figure}
 \begin{figure}[H]
 \centering
 \begin{minipage}[t]{0.480\linewidth}\centering
-\includegraphics[width=0.94\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh12.png}
+\includegraphics[width=0.94\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh12.png}
 \captionof{figure}{Use case – Mục tiêu và thói quen}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.480\linewidth}\centering
-\includegraphics[width=0.91\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh13.png}
+\includegraphics[width=0.91\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh13.png}
 \captionof{figure}{Use case – Công việc và ghi chú}
 \end{minipage}
 \end{figure}
@@ -605,11 +605,11 @@ Notification actions: done, snooze, skip, addTask, saveNote, toggleTask & Androi
 \caption{Luồng xử lý nút Done trên notification}
 \end{figure}
 \section{Sơ đồ tuần tự: đặt hình nền màn hình khóa}
-Đây là luồng nhóm tâm đắc nhất vì nó đưa lịch trình lên thẳng màn hình khóa. Sơ đồ ở Hình~\ref{fig:seq} theo thứ tự Actor $\rightarrow$ Boundary $\rightarrow$ Control $\rightarrow$ Entity; nét liền là lời gọi, nét đứt là giá trị trả về.
+Đây là luồng nhóm tâm đắc nhất vì nó đưa lịch trình lên thẳng màn hình khóa. Sơ đồ ở Hình~\ref{fig:seq} (xoay ngang để dễ đọc) theo thứ tự Actor $\rightarrow$ Boundary $\rightarrow$ Control $\rightarrow$ Entity; nét liền là lời gọi, nét đứt là giá trị trả về.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{images/hinh42.png}
+\includegraphics[angle=90,height=0.9\textheight,keepaspectratio]{images/hinh42.png}
 \caption{Sequence diagram – đặt hình nền màn hình khóa từ Edit Your Screen}\label{fig:seq}
 \end{figure}
 \begin{enumerate}[leftmargin=*]
@@ -628,15 +628,15 @@ File thiết kế Figma: \url{https://www.figma.com/design/FH2IgPsg5sSVkxorK9NEX
 \begin{figure}[H]
 \centering
 \begin{minipage}[t]{0.320\linewidth}\centering
-\includegraphics[width=0.84\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh14.png}
+\includegraphics[width=0.84\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh14.png}
 \\[2pt]{\small \textit{(a) Home dashboard}}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.320\linewidth}\centering
-\includegraphics[width=0.84\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh15.png}
+\includegraphics[width=0.84\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh15.png}
 \\[2pt]{\small \textit{(b) Calendar month}}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.320\linewidth}\centering
-\includegraphics[width=0.84\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh16.png}
+\includegraphics[width=0.84\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh16.png}
 \\[2pt]{\small \textit{(c) To-do list}}
 \end{minipage}
 \caption{Thiết kế Figma – nhóm màn hình chính}
@@ -644,15 +644,15 @@ File thiết kế Figma: \url{https://www.figma.com/design/FH2IgPsg5sSVkxorK9NEX
 \begin{figure}[H]
 \centering
 \begin{minipage}[t]{0.320\linewidth}\centering
-\includegraphics[width=0.84\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh17.png}
+\includegraphics[width=0.84\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh17.png}
 \\[2pt]{\small \textit{(a) Lock screen}}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.320\linewidth}\centering
-\includegraphics[width=0.84\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh18.png}
+\includegraphics[width=0.84\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh18.png}
 \\[2pt]{\small \textit{(b) Quick Note notification}}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.320\linewidth}\centering
-\includegraphics[width=0.84\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh19.png}
+\includegraphics[width=0.84\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh19.png}
 \\[2pt]{\small \textit{(c) VIP Template Studio}}
 \end{minipage}
 \caption{Thiết kế Figma – Lock Screen, notification và VIP}
@@ -805,15 +805,15 @@ Workflow \code{checks.\allowbreak{}yml} chạy trên mỗi pull request và push
 \begin{figure}[H]
 \centering
 \begin{minipage}[t]{0.320\linewidth}\centering
-\includegraphics[width=0.84\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh20.jpg}
+\includegraphics[width=0.84\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh20.jpg}
 \\[2pt]{\small \textit{(a) Onboarding}}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.320\linewidth}\centering
-\includegraphics[width=0.84\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh07.jpg}
+\includegraphics[width=0.84\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh07.jpg}
 \\[2pt]{\small \textit{(b) Home dashboard}}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.320\linewidth}\centering
-\includegraphics[width=0.84\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh08.jpg}
+\includegraphics[width=0.84\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh08.jpg}
 \\[2pt]{\small \textit{(c) Calendar Month}}
 \end{minipage}
 \caption{Onboarding, Home và Calendar}
@@ -821,15 +821,15 @@ Workflow \code{checks.\allowbreak{}yml} chạy trên mỗi pull request và push
 \begin{figure}[H]
 \centering
 \begin{minipage}[t]{0.320\linewidth}\centering
-\includegraphics[width=0.84\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh21.jpg}
+\includegraphics[width=0.84\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh21.jpg}
 \\[2pt]{\small \textit{(a) Week View, số tuần ISO}}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.320\linewidth}\centering
-\includegraphics[width=0.84\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh22.jpg}
+\includegraphics[width=0.84\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh22.jpg}
 \\[2pt]{\small \textit{(b) Form New event}}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.320\linewidth}\centering
-\includegraphics[width=0.84\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh23.jpg}
+\includegraphics[width=0.84\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh23.jpg}
 \\[2pt]{\small \textit{(c) To-do List}}
 \end{minipage}
 \caption{Week View, tạo Event và To-do}
@@ -837,15 +837,15 @@ Workflow \code{checks.\allowbreak{}yml} chạy trên mỗi pull request và push
 \begin{figure}[H]
 \centering
 \begin{minipage}[t]{0.320\linewidth}\centering
-\includegraphics[width=0.84\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh24.jpg}
+\includegraphics[width=0.84\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh24.jpg}
 \\[2pt]{\small \textit{(a) Task details, subtask}}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.320\linewidth}\centering
-\includegraphics[width=0.84\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh25.jpg}
+\includegraphics[width=0.84\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh25.jpg}
 \\[2pt]{\small \textit{(b) Habits}}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.320\linewidth}\centering
-\includegraphics[width=0.84\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh26.jpg}
+\includegraphics[width=0.84\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh26.jpg}
 \\[2pt]{\small \textit{(c) Thao tác occurrence}}
 \end{minipage}
 \caption{Chi tiết task và Habit}
@@ -853,15 +853,15 @@ Workflow \code{checks.\allowbreak{}yml} chạy trên mỗi pull request và push
 \begin{figure}[H]
 \centering
 \begin{minipage}[t]{0.320\linewidth}\centering
-\includegraphics[width=0.84\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh27.jpg}
+\includegraphics[width=0.84\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh27.jpg}
 \\[2pt]{\small \textit{(a) Edit Your Screen}}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.320\linewidth}\centering
-\includegraphics[width=0.84\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh09.jpg}
+\includegraphics[width=0.84\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh09.jpg}
 \\[2pt]{\small \textit{(b) Xem trước Lock Screen}}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.320\linewidth}\centering
-\includegraphics[width=0.84\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh28.jpg}
+\includegraphics[width=0.84\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh28.jpg}
 \\[2pt]{\small \textit{(c) Cài đặt Lock Screen}}
 \end{minipage}
 \caption{Cá nhân hóa màn hình và Lock Screen}
@@ -869,15 +869,15 @@ Workflow \code{checks.\allowbreak{}yml} chạy trên mỗi pull request và push
 \begin{figure}[H]
 \centering
 \begin{minipage}[t]{0.320\linewidth}\centering
-\includegraphics[width=0.84\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh29.jpg}
+\includegraphics[width=0.84\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh29.jpg}
 \\[2pt]{\small \textit{(a) Xin quyền khi bật tính năng}}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.320\linewidth}\centering
-\includegraphics[width=0.84\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh30.jpg}
+\includegraphics[width=0.84\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh30.jpg}
 \\[2pt]{\small \textit{(b) Reminder sự kiện}}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.320\linewidth}\centering
-\includegraphics[width=0.84\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh31.jpg}
+\includegraphics[width=0.84\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh31.jpg}
 \\[2pt]{\small \textit{(c) Reminder sau khởi động lại}}
 \end{minipage}
 \caption{Quyền thông báo và reminder trên Android}
@@ -885,15 +885,15 @@ Workflow \code{checks.\allowbreak{}yml} chạy trên mỗi pull request và push
 \begin{figure}[H]
 \centering
 \begin{minipage}[t]{0.320\linewidth}\centering
-\includegraphics[width=0.84\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh32.jpg}
+\includegraphics[width=0.84\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh32.jpg}
 \\[2pt]{\small \textit{(a) Notification Quick Note}}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.320\linewidth}\centering
-\includegraphics[width=0.84\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh33.jpg}
+\includegraphics[width=0.84\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh33.jpg}
 \\[2pt]{\small \textit{(b) Nhập nội dung}}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.320\linewidth}\centering
-\includegraphics[width=0.84\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh34.jpg}
+\includegraphics[width=0.84\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh34.jpg}
 \\[2pt]{\small \textit{(c) Nội dung mới đã lưu}}
 \end{minipage}
 \caption{Ghi Quick Note trực tiếp từ notification}
@@ -901,11 +901,11 @@ Workflow \code{checks.\allowbreak{}yml} chạy trên mỗi pull request và push
 \begin{figure}[H]
 \centering
 \begin{minipage}[t]{0.480\linewidth}\centering
-\includegraphics[width=0.99\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh35.png}
+\includegraphics[width=0.99\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh35.png}
 \\[2pt]{\small \textit{(a) Trước khi tick: "Pick up dry cleaning" chưa xong}}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.480\linewidth}\centering
-\includegraphics[width=0.99\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh36.png}
+\includegraphics[width=0.99\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh36.png}
 \\[2pt]{\small \textit{(b) Sau khi tick: ☑ và gạch ngang, giữ nguyên vị trí}}
 \end{minipage}
 \caption{Tick hoàn thành task trực tiếp trên notification màn hình khóa}
@@ -913,15 +913,15 @@ Workflow \code{checks.\allowbreak{}yml} chạy trên mỗi pull request và push
 \begin{figure}[H]
 \centering
 \begin{minipage}[t]{0.320\linewidth}\centering
-\includegraphics[width=0.84\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh37.jpg}
+\includegraphics[width=0.84\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh37.jpg}
 \\[2pt]{\small \textit{(a) Gói VIP}}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.320\linewidth}\centering
-\includegraphics[width=0.84\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh38.jpg}
+\includegraphics[width=0.84\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh38.jpg}
 \\[2pt]{\small \textit{(b) Test payment}}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.320\linewidth}\centering
-\includegraphics[width=0.84\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh39.jpg}
+\includegraphics[width=0.84\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh39.jpg}
 \\[2pt]{\small \textit{(c) Sau khi là VIP}}
 \end{minipage}
 \caption{Luồng VIP và Mock Payment}
@@ -929,11 +929,11 @@ Workflow \code{checks.\allowbreak{}yml} chạy trên mỗi pull request và push
 \begin{figure}[H]
 \centering
 \begin{minipage}[t]{0.480\linewidth}\centering
-\includegraphics[width=0.56\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh40.jpg}
+\includegraphics[width=0.56\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh40.jpg}
 \\[2pt]{\small \textit{(a) Template Studio (VIP)}}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.480\linewidth}\centering
-\includegraphics[width=0.56\linewidth,height=0.42\textheight,keepaspectratio]{images/hinh41.jpg}
+\includegraphics[width=0.56\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh41.jpg}
 \\[2pt]{\small \textit{(b) Settings}}
 \end{minipage}
 \caption{Template Studio và Settings}
