@@ -35,7 +35,14 @@ jobs:
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos
-      - run: flutter test
+      - name: Run Flutter tests when available
+        shell: bash
+        run: |
+          if [ -d test ]; then
+            flutter test
+          else
+            echo "No test/ directory found; skipping Flutter tests."
+          fi
 
   build-android:
     name: Build Android APK
