@@ -514,12 +514,12 @@ Hậu điều kiện & Các chức năng \code{VipFeature} mở khóa; không c�
 }
 \chapter{THIẾT KẾ HỆ THỐNG}
 \section{Kiến trúc tổng thể}
-Ứng dụng là một client Flutter độc lập, không có backend. Kiến trúc phân lớp UI – State – Repository – Data Source (NFR-12) được thể hiện ở Hình 3.1. Mọi dữ liệu đi qua \textbf{một} \code{DocumentStore}, nên app chính, Lock Screen và notification action cùng đọc/\allowbreak{}ghi một database (BR-08). Các service hệ thống được trừu tượng hóa bằng interface để có bản thật (Android) và bản giả (test).
+Ứng dụng là một client Flutter độc lập, không có backend. Hình 3.1 là sơ đồ tổng quan các thành phần: ở giữa là ứng dụng Flutter, xung quanh là cơ sở dữ liệu SQLite trên máy, notification, phần Android native viết bằng Kotlin, màn hình khóa, các dịch vụ bên ngoài (Firebase, GitHub Actions) và Figma dùng để thiết kế. Bên trong ứng dụng, mã nguồn chia theo kiến trúc phân lớp UI – State – Repository – Data Source (NFR-12). Mọi dữ liệu đi qua \textbf{một} \code{DocumentStore}, nên app chính, Lock Screen và notification action cùng đọc/\allowbreak{}ghi một database (BR-08). Các service hệ thống được trừu tượng hóa bằng interface để có bản thật (Android) và bản giả (test).
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.97\linewidth,height=0.6\textheight,keepaspectratio]{images/hinh04.png}
-\caption{Kiến trúc phân lớp của SuperCalendar}
+\includegraphics[width=\linewidth]{images/hinh47.png}
+\caption{Sơ đồ tổng quan kiến trúc hệ thống SuperCalendar (nhóm tự xây dựng)}
 \end{figure}
 Trình tự khởi động trong \code{lib/\allowbreak{}main.\allowbreak{}dart}: hiển thị \code{StartupScreen} $\rightarrow$ mở \code{SqliteDocumentStore} $\rightarrow$ tạo \code{AppState} với \code{LocalNotificationService} (Web dùng \code{NoopNotificationService}) và \code{AndroidSystemCalendarService} $\rightarrow$ \code{state.\allowbreak{}load()} $\rightarrow$ chạy \code{SuperCalendarApp}. Nếu mở database lỗi, \code{StartupErrorScreen} hiển thị nút "Try again" chạy lại trình tự (UI-11). Firebase được khởi tạo sau, không chặn planner.
 
