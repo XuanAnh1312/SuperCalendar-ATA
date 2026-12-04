@@ -83,6 +83,9 @@ class LocalNotificationService implements NotificationService {
   static const _lockScreenId = 1;
   static const _quickNoteId = 2;
 
+  /// MethodChannel to the Kotlin LockNotification helper (Android only).
+  static const _lockChannel = MethodChannel('supercalendar/lock_notification');
+
   final FlutterLocalNotificationsPlugin _plugin;
   ReceivePort? _refreshPort;
 
@@ -571,8 +574,146 @@ class LocalNotificationService implements NotificationService {
   @override
   Future<void> showLockScreen(LockScreenContent content) async {
     if (!await _canShow()) return;
-    final events = content.events;
+
+    // iOS: unchanged — category-based actions with DarwinNotificationDetails.
+    if (_isIos) {
+      return _showLockScreenIos(content);
+    }
+
+    // Android: try the custom RemoteViews channel first; fall back to
+    // InboxStyle if the channel is not available (e.g. background isolate
+    // started by the plugin's own ActionBroadcastReceiver which does not
+    // register supercalendar/lock_notification).
+    try {
+      await _showLockScreenAndroidNative(content);
+    } on MissingPluginException {
+      await _showLockScreenAndroidFallback(content);
+    } on PlatformException catch (e) {
+      debugPrint('lock_notification channel error: $e — using fallback');
+      await _showLockScreenAndroidFallback(content);
+    }
+  }
+
+  /// Sends task + event data to Kotlin which builds the notification with
+  /// RemoteViews so each task row is a tappable PendingIntent (FR-19).
+  Future<void> _showLockScreenAndroidNative(LockScreenContent content) async {
     final tasks = content.tasks;
+    final events = content.events;
+    final hide = content.hideDetails;
+
+    final taskMaps = [
+      for (final task in tasks)
+        {'id': task.id, 'title': task.title, 'completed': task.completed},
+    ];
+    // Android caps the expanded view (~256 dp): at most two event lines, so
+    // the five task rows always fit and stay tappable.
+    const maxEventLines = 2;
+    final eventLines = hide
+        ? <String>[]
+        : [
+            for (final e in events.take(maxEventLines))
+              '${e.startLabel}  ${e.title}',
+            if (events.length > maxEventLines)
+              trf('{n} more events', {'n': events.length - maxEventLines}),
+            if (events.isEmpty) tr('Nothing scheduled today'),
+          ];
+    final todoPending = tasks.where((t) => !t.completed).length;
+    final summary = [
+      trf(events.length == 1 ? '{n} event' : '{n} events', {
+        'n': events.length,
+      }),
+      trf(todoPending == 1 ? '{n} to-do' : '{n} to-dos', {'n': todoPending}),
+    ].join(' · ');
+
+    await _lockChannel.invokeMethod<void>('show', {
+      'title': shortDate(content.day),
+      'summary': summary,
+      'eventLines': eventLines,
+      'tasks': taskMaps,
+      'hideDetails': hide,
+      'scheduleLabel': tr('Schedule'),
+      'addTaskLabel': tr('Add task'),
+      'newTaskHint': tr('New task'),
+      // Payload for "tap body" / "Schedule" intents — same format plugin uses.
+      'payload': NotificationTarget(
+        NotificationTarget.lockScreen,
+        (tasks.where((t) => !t.completed).firstOrNull ?? tasks.firstOrNull)
+                ?.id ??
+            '',
+      ).encode(),
+    });
+  }
+
+  /// Fallback when the native channel is unavailable: InboxStyle via plugin.
+  /// Shows only incomplete tasks (completed ones are excluded from the text).
+  Future<void> _showLockScreenAndroidFallback(LockScreenContent content) async {
+    final events = content.events;
+    // Fallback InboxStyle: only show incomplete tasks as text rows.
+    final tasks = content.tasks.where((t) => !t.completed).toList();
+    final next = tasks.firstOrNull;
+    final hide = content.hideDetails;
+    final lines = [
+      if (!hide) ...[
+        for (final event in events) '${event.startLabel}  ${event.title}',
+        if (events.isEmpty) tr('Nothing scheduled today'),
+        for (final task in tasks) '☐ ${task.title}',
+      ],
+    ];
+    final summary = [
+      trf(events.length == 1 ? '{n} event' : '{n} events', {
+        'n': events.length,
+      }),
+      trf(tasks.length == 1 ? '{n} to-do' : '{n} to-dos', {'n': tasks.length}),
+    ].join(' · ');
+    return _plugin.show(
+      id: _lockScreenId,
+      title: shortDate(content.day),
+      body: summary,
+      notificationDetails: NotificationDetails(
+        android: AndroidNotificationDetails(
+          'lock_screen',
+          'Lock screen',
+          channelDescription: "Today's schedule and to-do on the lock screen",
+          importance: Importance.defaultImportance,
+          priority: Priority.defaultPriority,
+          visibility: NotificationVisibility.public,
+          ongoing: true,
+          autoCancel: false,
+          onlyAlertOnce: true,
+          playSound: false,
+          enableVibration: false,
+          styleInformation: InboxStyleInformation(
+            lines,
+            contentTitle: shortDate(content.day),
+            summaryText: summary,
+          ),
+          actions: [
+            AndroidNotificationAction(
+              NotificationActions.schedule,
+              tr('Schedule'),
+              showsUserInterface: true,
+              cancelNotification: false,
+            ),
+            AndroidNotificationAction(
+              NotificationActions.addTask,
+              tr('Add task'),
+              cancelNotification: false,
+              inputs: [AndroidNotificationActionInput(label: tr('New task'))],
+            ),
+          ],
+        ),
+      ),
+      payload: NotificationTarget(
+        NotificationTarget.lockScreen,
+        next?.id ?? '',
+      ).encode(),
+    );
+  }
+
+  /// iOS lock screen notification — unchanged from original.
+  Future<void> _showLockScreenIos(LockScreenContent content) {
+    final events = content.events;
+    final tasks = content.tasks.where((t) => !t.completed).toList();
     final next = tasks.firstOrNull;
     final hide = content.hideDetails;
     final lines = [
@@ -599,47 +740,7 @@ class LocalNotificationService implements NotificationService {
           subtitle: hide ? null : lines.join('\n'),
           presentSound: false,
         ),
-        android: AndroidNotificationDetails(
-          'lock_screen',
-          'Lock screen',
-          channelDescription: "Today's schedule and to-do on the lock screen",
-          importance: Importance.defaultImportance,
-          priority: Priority.defaultPriority,
-          // Public: the content is shown without unlocking the phone.
-          visibility: NotificationVisibility.public,
-          ongoing: true,
-          autoCancel: false,
-          onlyAlertOnce: true,
-          playSound: false,
-          enableVibration: false,
-          styleInformation: InboxStyleInformation(
-            lines,
-            contentTitle: shortDate(content.day),
-            summaryText: summary,
-          ),
-          actions: [
-            AndroidNotificationAction(
-              NotificationActions.schedule,
-              tr('Schedule'),
-              showsUserInterface: true,
-              cancelNotification: false,
-            ),
-            if (next != null)
-              AndroidNotificationAction(
-                NotificationActions.done,
-                hide ? tr('✓ Next to-do') : '✓ ${next.title}',
-                cancelNotification: false,
-              ),
-            AndroidNotificationAction(
-              NotificationActions.addTask,
-              tr('Add task'),
-              cancelNotification: false,
-              inputs: [AndroidNotificationActionInput(label: tr('New task'))],
-            ),
-          ],
-        ),
       ),
-      // The Done action completes the task named in the payload.
       payload: NotificationTarget(
         NotificationTarget.lockScreen,
         next?.id ?? '',

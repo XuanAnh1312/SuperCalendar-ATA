@@ -508,9 +508,10 @@ class AppState extends ChangeNotifier {
   List<CalendarEvent> visibleCalendarEventsOn(DateTime day) =>
       visibleEventsOn(events.on(day), settings);
 
+  // FR-19: include tasks done today so they stay visible on the lock screen.
   LockScreenContent get lockScreenContent => LockScreenContent(
     events: visibleCalendarEventsOn(today),
-    tasks: tasks.pending(today),
+    tasks: tasks.lockScreenTasks(today),
     day: today,
     hideDetails: settings.lockScreenHideDetails,
   );
