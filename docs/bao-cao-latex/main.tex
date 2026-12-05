@@ -55,6 +55,12 @@
 \setlength{\cftfignumwidth}{5em}\setlength{\cfttabnumwidth}{5em}
 \renewcommand{\cftchappresnum}{CHƯƠNG }\setlength{\cftchapnumwidth}{6.5em}
 \setlist{itemsep=2pt,topsep=2pt}
+% Danh mục bảng / hình: tiêu đề giống chương không số, mỗi danh mục gọn trong 1 trang
+\renewcommand{\cftloftitlefont}{\hfill\bfseries\fontsize{14}{17}\selectfont}\renewcommand{\cftafterloftitle}{\hfill}
+\renewcommand{\cftlottitlefont}{\hfill\bfseries\fontsize{14}{17}\selectfont}\renewcommand{\cftafterlottitle}{\hfill}
+\setlength{\cftbeforeloftitleskip}{0pt}\setlength{\cftbeforelottitleskip}{0pt}\setlength{\cftafterloftitleskip}{12pt}\setlength{\cftafterlottitleskip}{12pt}
+\setlength{\cftbeforefigskip}{1pt}\setlength{\cftbeforetabskip}{1pt}
+\renewcommand{\cftfigfont}{\small}\renewcommand{\cftfigpagefont}{\small}\renewcommand{\cfttabfont}{\small}\renewcommand{\cfttabpagefont}{\small}
 
 \pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
 \fancyfoot[C]{Trang \thepage}
@@ -93,7 +99,9 @@
 \subsection*{Thông tin nhóm}
 Môn học: \textbf{Lập trình thiết bị di động} – Mã lớp: \textbf{012012103402} – \textbf{Nhóm 20}
 
-Tên đề tài: \textbf{SuperCalendar – Ứng dụng di động quản lý lịch trình, công việc và ghi chú cá nhân}. Giảng viên hướng dẫn: \textbf{ThS. Trương Quang Tuấn}.
+Tên đề tài: \textbf{SuperCalendar – Ứng dụng di động quản lý lịch trình, công việc và ghi chú cá nhân}.
+
+Giảng viên hướng dẫn: \textbf{ThS. Trương Quang Tuấn}.
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.206\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.181\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.237\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.375\linewidth-2\tabcolsep\relax}|}
@@ -237,8 +245,11 @@ Repository: \url{https://github.com/XuanAnh1312/SuperCalendar-ATA}
 \textbf{VIP} & Gói người dùng trả phí (Premium) của ứng dụng \\ \hline
 \end{longtable}
 }
-\listoftables
-\listoffigures
+\clearpage
+{\renewcommand{\listtablename}{DANH MỤC BẢNG}\listoftables}
+\clearpage
+{\renewcommand{\listfigurename}{DANH MỤC HÌNH}\listoffigures}
+\clearpage
 \chapter*{LỜI MỞ ĐẦU}
 \addcontentsline{toc}{chapter}{LỜI MỞ ĐẦU}
 \subsection*{1. Tính cấp thiết của đề tài}
@@ -605,11 +616,11 @@ Notification actions: done, snooze, skip, addTask, saveNote, toggleTask & Androi
 \caption{Luồng xử lý nút Done trên notification}
 \end{figure}
 \section{Sơ đồ tuần tự: đặt hình nền màn hình khóa}
-Đây là luồng nhóm tâm đắc nhất vì nó đưa lịch trình lên thẳng màn hình khóa. Sơ đồ ở Hình~\ref{fig:seq} (xoay ngang để dễ đọc) theo thứ tự Actor $\rightarrow$ Boundary $\rightarrow$ Control $\rightarrow$ Entity; nét liền là lời gọi, nét đứt là giá trị trả về.
+Đây là luồng nhóm tâm đắc nhất vì nó đưa lịch trình lên thẳng màn hình khóa. Sơ đồ ở Hình~\ref{fig:seq} theo thứ tự Actor $\rightarrow$ Boundary $\rightarrow$ Control $\rightarrow$ Entity; nét liền là lời gọi, nét đứt là giá trị trả về.
 
 \begin{figure}[H]
 \centering
-\includegraphics[angle=90,height=0.9\textheight,keepaspectratio]{images/hinh42.png}
+\includegraphics[width=\linewidth]{images/hinh42.png}
 \caption{Sequence diagram – đặt hình nền màn hình khóa từ Edit Your Screen}\label{fig:seq}
 \end{figure}
 \begin{enumerate}[leftmargin=*]
@@ -902,11 +913,11 @@ Workflow \code{checks.\allowbreak{}yml} chạy trên mỗi pull request và push
 \centering
 \begin{minipage}[t]{0.480\linewidth}\centering
 \includegraphics[width=0.99\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh35.png}
-\\[2pt]{\small \textit{(a) Trước khi tick: "Pick up dry cleaning" chưa xong}}
+\\[2pt]{\small \textit{(a) Trước khi tick: "Send launch proposal" chưa xong}}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.480\linewidth}\centering
 \includegraphics[width=0.99\linewidth,height=0.33\textheight,keepaspectratio]{images/hinh36.png}
-\\[2pt]{\small \textit{(b) Sau khi tick: ☑ và gạch ngang, giữ nguyên vị trí}}
+\\[2pt]{\small \textit{(b) Sau khi tick: ô được đánh dấu, gạch ngang, số to-do giảm từ 4 còn 3}}
 \end{minipage}
 \caption{Tick hoàn thành task trực tiếp trên notification màn hình khóa}
 \end{figure}
@@ -987,7 +998,7 @@ Các trường hợp dưới đây được người phụ trách tài liệu ki
 \rowcolor{headblue} \textbf{Trường hợp} & \textbf{Cách thực hiện} & \textbf{Kết quả} \\ \hline
 \endhead
 Xin quyền thông báo (FR-01) & Bật "Show on lock screen" lần đầu & Đạt: Android hiện hộp xin quyền đúng lúc bật \\ \hline
-Tick task trên notification màn hình khóa (FR-19) & Chạm vào dòng task; chạm lại để bỏ tick; thử khi app đang chạy, khi đã tắt (\code{am kill}) và khi máy đang khóa & Đạt: ☑ và gạch ngang, giữ vị trí; bỏ tick được; task Completed trong tab To-do; khi app đã tắt xử lý trong khoảng 5 giây, không ANR \\ \hline
+Tick task trên notification màn hình khóa (FR-19) & Chạm vào dòng task; chạm lại để bỏ tick; thử khi app đang chạy, khi đã tắt (\code{am kill}) và khi máy đang khóa & Đạt: ô được đánh dấu và gạch ngang, giữ vị trí; bỏ tick được; task Completed trong tab To-do; khi app đã tắt xử lý trong khoảng 5 giây, không ANR \\ \hline
 Quick Note khi app đã tắt (AC-39) & Tắt tiến trình app (\code{am kill}), nhập nội dung trong notification Quick Note & Đạt: nội dung được lưu, notification cập nhật, không có ANR \\ \hline
 Reminder sau khởi động lại (AC-36) & Đặt reminder 18:15, khởi động lại máy, mở khóa, không mở app & Đạt: reminder hiện đúng 18:15. Notification màn hình khóa và Quick Note chỉ hiện lại sau khi mở app \\ \hline
 Done trên notification nhắc task (AC-35) & Task hạn 20:54, nhắc trước 5 phút; tắt tiến trình app (\code{am kill}); bấm Done trên notification lúc 20:49 & Đạt: notification nhắc biến mất; task Completed và gạch ngang; tổng số task không đổi (không sinh task mới) \\ \hline
