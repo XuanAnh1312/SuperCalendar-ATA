@@ -1024,6 +1024,20 @@ Hình 5.1 đặt màn hình Edit Your Screen trong Figma cạnh bản chạy th�
 \end{minipage}
 \caption{Edit Your Screen: thiết kế và thực tế}
 \end{figure}
+Hình 5.2 so sánh toàn bộ 12 màn hình của bản Figma với 12 màn hình tương ứng chụp từ bản mới nhất của ứng dụng, xếp cùng vị trí. Cả 12 màn hình đều có trong ứng dụng; 10 màn hình khớp bố cục thiết kế, 2 màn hình phải điều chỉnh là Edit Your Screen và màn hình khóa. Tính mỗi màn hình điều chỉnh là 50\%, mức hoàn thiện so với Figma khoảng $(10 + 2 \times 0{,}5)/12 \approx 92\%$.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.40\linewidth}\centering
+\includegraphics[height=0.42\textheight,keepaspectratio]{images/hinh47.jpg}
+\\[2pt]{\small \textit{(a) Thiết kế Figma}}
+\end{minipage}\hspace{0.5cm}
+\begin{minipage}[t]{0.40\linewidth}\centering
+\includegraphics[height=0.42\textheight,keepaspectratio]{images/hinh48.jpg}
+\\[2pt]{\small \textit{(b) Ứng dụng của nhóm}}
+\end{minipage}
+\caption{So sánh 12 màn hình thiết kế Figma và ứng dụng}
+\end{figure}
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.137\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.262\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.413\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.188\linewidth-2\tabcolsep\relax}|}
 \hline
@@ -1047,26 +1061,52 @@ Ngoài đặc tả & Không có & Đăng nhập Google (Firebase), sao lưu/\all
 \caption{Mức độ hoàn thành theo yêu cầu chức năng}\\
 \end{longtable}
 }
+\textbf{Ưu điểm:}
+\begin{itemize}
+\item Giữ đúng bố cục, màu pastel, phông chữ, thẻ bo góc và thanh điều hướng 5 tab như Figma.
+\item Màu, phông chữ, bo góc được tách thành design token (\code{AppColors}, \code{AppTheme}) nên giao diện đồng nhất giữa các màn hình.
+\item Có thêm chức năng ngoài thiết kế: lưu ảnh, đặt hình nền, xem trước trên khung điện thoại.
+\end{itemize}
+\textbf{Khuyết điểm:}
+\begin{itemize}
+\item Màn hình khóa: Android không cho vẽ trực tiếp lên màn hình khóa nên phải thay bằng notification kết hợp ảnh nền.
+\item Edit Your Screen chuyển sang dạng khung điện thoại xem trước, khác bố cục Figma.
+\item Notification dùng giao diện hệ thống Android nên không tùy biến được hết như thiết kế.
+\end{itemize}
 \section{Đánh giá so với mục tiêu}
-Tóm tắt số liệu: 16/\allowbreak{}16 test tự động pass, \code{flutter analyze} không có error và warning, 7/\allowbreak{}7 ca kiểm thử thủ công đạt, hoàn thành 21/\allowbreak{}22 yêu cầu chức năng (FR-17 Marketplace để giai đoạn sau). Bảng 5.5 so sánh với những mục tiêu nhóm đặt ra lúc đầu.
+Tóm tắt số liệu: 16/\allowbreak{}16 test tự động pass, \code{flutter analyze} không có error và warning, 7/\allowbreak{}7 ca kiểm thử thủ công đạt, hoàn thành 21/\allowbreak{}22 yêu cầu chức năng, tức khoảng 95\% (FR-17 Marketplace để giai đoạn sau). Bảng 5.5 so sánh với 5 mục tiêu mở rộng nhóm đặt ra lúc đầu và ước lượng phần trăm hoàn thành của từng mục tiêu.
 
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.28\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.54\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}|}
 \hline
-\rowcolor{headblue} \textbf{Mục tiêu ban đầu} & \textbf{Kết quả hiện tại} & \textbf{Đánh giá} \\ \hline
+\rowcolor{headblue} \textbf{Mục tiêu ban đầu} & \textbf{Kết quả hiện tại} & \textbf{Hoàn thành} \\ \hline
 \endfirsthead
 \hline
-\rowcolor{headblue} \textbf{Mục tiêu ban đầu} & \textbf{Kết quả hiện tại} & \textbf{Đánh giá} \\ \hline
+\rowcolor{headblue} \textbf{Mục tiêu ban đầu} & \textbf{Kết quả hiện tại} & \textbf{Hoàn thành} \\ \hline
 \endhead
-Chạy tốt trên Android và iOS & \textbf{Android:} chạy đủ tính năng. \textbf{iOS:} mới build được; chưa có hình nền tự cập nhật hằng ngày, chưa tự đặt hình nền (chỉ lưu ảnh để người dùng tự đặt), chưa tick task được trên màn hình khóa. & Đạt một phần \\ \hline
-Quick Note ghi âm (thầy góp ý thêm) & Mới có Quick Note gõ chữ trên thanh thông báo & Chưa đạt \\ \hline
-Chụp lịch viết tay $\rightarrow$ tạo task & Nhóm đã thử làm nhưng chưa chạy được & Chưa đạt \\ \hline
-Thanh toán VIP thật & Chỉ có luồng thanh toán giả lập (mock) & Chưa đạt \\ \hline
-Đồng bộ cloud qua Firestore & Dữ liệu chỉ lưu SQLite trên máy; Firebase mới dùng để đăng nhập & Chưa đạt \\ \hline
+Chạy tốt trên Android và iOS & \textbf{Android:} chạy đủ tính năng. \textbf{iOS:} mới build được; chưa có hình nền tự cập nhật hằng ngày, chưa tự đặt hình nền (chỉ lưu ảnh để người dùng tự đặt), chưa tick task được trên màn hình khóa. & Đạt một phần (75\%: Android 100\%, iOS khoảng 50\%) \\ \hline
+Quick Note ghi âm (thầy góp ý thêm) & Mới có Quick Note gõ chữ trên thanh thông báo & Chưa đạt (0\%) \\ \hline
+Chụp lịch viết tay $\rightarrow$ tạo task & Nhóm đã thử làm nhưng chưa chạy được & Chưa đạt (0\%) \\ \hline
+Thanh toán VIP thật & Chỉ có luồng thanh toán giả lập (mock), chưa tích hợp Google Play Billing & Chưa đạt (25\%) \\ \hline
+Đồng bộ cloud qua Firestore & Dữ liệu chỉ lưu SQLite trên máy; Firebase mới dùng để đăng nhập & Chưa đạt (25\%) \\ \hline
+\textbf{Trung bình 5 mục tiêu} & $(75 + 0 + 0 + 25 + 25)/5$ & \textbf{25\%} \\ \hline
 \caption{So sánh kết quả với mục tiêu ban đầu}\\
 \end{longtable}
 }
 Các chức năng cơ bản còn lại (lịch, sự kiện lặp, to-do, ghi chú, Habit, Goal, nhắc việc, Theme, Edit Your Screen) đã hoàn thành. Các yêu cầu hiệu năng NFR-01 đến NFR-03 nhóm chưa đo.
+
+\textbf{Ưu điểm:}
+\begin{itemize}
+\item Chức năng cơ bản gần như đủ: 21/22 FR (khoảng 95\%), FR-17 nằm ngoài phạm vi.
+\item Bản Android chạy ổn định: 16/16 test tự động pass, \code{flutter analyze} không error/warning, 7/7 ca kiểm thử thủ công đạt.
+\item Tick task trên notification màn hình khóa hoạt động cả khi ứng dụng đã bị tắt.
+\end{itemize}
+\textbf{Khuyết điểm:}
+\begin{itemize}
+\item 5 mục tiêu mở rộng mới đạt trung bình khoảng 25\%: chưa có ghi âm Quick Note, chưa nhận diện lịch viết tay.
+\item Thanh toán VIP chỉ giả lập, dữ liệu chưa đồng bộ cloud.
+\item Bản iOS thiếu các tính năng màn hình khóa; số lượng test tự động còn ít.
+\end{itemize}
 
 \chapter{ĐIỂM SÁNG TẠO VÀ ĐIỂM MỚI}
 \begin{itemize}
