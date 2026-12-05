@@ -1,6 +1,7 @@
 <div align="center">
 
-<img src="design/logo.jpg" alt="SuperCalendar logo" width="120">
+<img src="design/logo.jpg" alt="SuperCalendar logo" width="120"
+     style="border-radius: 30px;">
 
 # SuperCalendar
 
