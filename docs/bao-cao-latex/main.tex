@@ -266,7 +266,7 @@ Trước khi đặc tả, nhóm khảo sát một số ứng dụng cùng nhóm 
 \hline
 \rowcolor{headblue} \textbf{Ứng dụng} & \textbf{Điểm mạnh} & \textbf{Hạn chế} \\ \hline
 \endhead
-Google Calendar & Nhiều chế độ xem (lịch biểu, ngày, 3 ngày, tuần, tháng); tự đồng bộ sự kiện từ Gmail & Cài đặt phân tầng sâu; phát huy tốt nhất khi dùng cùng Gmail và Google Tasks \\ \hline
+Google Calendar [5] & Nhiều chế độ xem (lịch biểu, ngày, 3 ngày, tuần, tháng); tự đồng bộ sự kiện từ Gmail & Cài đặt phân tầng sâu; phát huy tốt nhất khi dùng cùng Gmail và Google Tasks \\ \hline
 Notion & Không gian làm việc linh hoạt, nhiều template, kết hợp ghi chú, checklist, lịch & Nhiều chức năng nên người mới dễ rối; thao tác cơ bản trên điện thoại mất nhiều bước \\ \hline
 Lockday & Hiển thị lịch trình trên màn hình khóa; nhiều widget và màn hình khóa miễn phí & Không tương tác được khi còn ở màn hình khóa; chưa có trên CH Play \\ \hline
 Lockscreen Calendar & Hiển thị đầy đủ lịch trình trong tháng trên màn hình khóa; có trên CH Play và App Store & Hướng dẫn đưa widget ra màn hình chưa rõ \\ \hline
@@ -312,31 +312,31 @@ SuperCalendar dành cho người dùng cá nhân muốn gom việc lên lịch, 
 Điểm nhóm muốn làm khác các ứng dụng hiện có là: người dùng nhìn thấy lịch trình ngay trên màn hình khóa và đánh dấu hoàn thành To-do mà không cần mở toàn bộ ứng dụng. Vì Android không cho ứng dụng bên thứ ba đặt widget tùy ý lên màn hình khóa điện thoại (OI-07), nhóm hiện thực bằng ongoing notification có action, kết hợp xuất ảnh nền chứa lịch tuần.
 
 \section{Flutter và Dart}
-Flutter là SDK mã nguồn mở của Google để xây dựng giao diện đa nền tảng từ một codebase Dart [1]. Giao diện được mô tả bằng cây widget khai báo (declarative); khi state thay đổi, framework dựng lại phần cây bị ảnh hưởng và engine vẽ trực tiếp bằng Skia/\allowbreak{}Impeller nên giao diện nhất quán giữa Android, iOS và Web. Dart hỗ trợ biên dịch AOT cho bản release và JIT với hot reload khi phát triển, có null safety và mô hình bất đồng bộ \code{Future}/\allowbreak{}\code{async}/\allowbreak{}\code{await} [2].
+Flutter là SDK mã nguồn mở của Google để xây dựng giao diện đa nền tảng từ một codebase Dart [3, 4]. Giao diện được mô tả bằng cây widget khai báo (declarative); khi state thay đổi, framework dựng lại phần cây bị ảnh hưởng và engine vẽ trực tiếp bằng Skia/\allowbreak{}Impeller nên giao diện nhất quán giữa Android, iOS và Web. Dart hỗ trợ biên dịch AOT cho bản release và JIT với hot reload khi phát triển, có null safety và mô hình bất đồng bộ \code{Future}/\allowbreak{}\code{async}/\allowbreak{}\code{await} [3].
 
-Dự án dùng Material Design [13] (\code{uses-material-design: true}), font Inter đóng gói trong \code{assets/\allowbreak{}fonts/\allowbreak{}}, bộ icon \code{lucide\_\allowbreak{}icons\_\allowbreak{}flutter}. Mã nguồn tổ chức theo \textbf{feature-first}: mỗi tính năng là một thư mục trong \code{lib/\allowbreak{}features/\allowbreak{}} chia ba tầng \code{domain/\allowbreak{}} (model), \code{data/\allowbreak{}} (repository), \code{presentation/\allowbreak{}} (screen, widget).
+Dự án dùng Material Design [2] (\code{uses-material-design: true}), font Inter đóng gói trong \code{assets/\allowbreak{}fonts/\allowbreak{}}, bộ icon \code{lucide\_\allowbreak{}icons\_\allowbreak{}flutter}. Mã nguồn tổ chức theo \textbf{feature-first}: mỗi tính năng là một thư mục trong \code{lib/\allowbreak{}features/\allowbreak{}} chia ba tầng \code{domain/\allowbreak{}} (model), \code{data/\allowbreak{}} (repository), \code{presentation/\allowbreak{}} (screen, widget).
 
 \section{Quản lý trạng thái với ChangeNotifier}
 Thay vì dùng thư viện ngoài (Provider, Bloc, Riverpod), nhóm dùng cơ chế có sẵn của Flutter [3]: mỗi repository kế thừa \code{ChangeNotifier}; lớp \code{AppState} lắng nghe tất cả repository và tự thông báo khi dữ liệu đổi; \code{AppScope} (\code{InheritedNotifier<AppState>}) đưa \code{AppState} xuống cây widget. Màn hình gọi \code{AppScope.\allowbreak{}of(context)} để đọc và tự rebuild, hoặc \code{AppScope.\allowbreak{}read(context)} trong callback. Cách này ít phụ thuộc, dễ test vì \code{AppState} nhận \code{DocumentStore}, \code{NotificationService}, \code{SystemCalendarService} và đồng hồ \code{clock} qua constructor (dependency injection).
 
 \section{SQLite và mô hình Document Store}
-SQLite là CSDL quan hệ nhúng, lưu trong một file trong vùng riêng của ứng dụng, hỗ trợ transaction. Package \code{sqflite} [5] cung cấp API bất đồng bộ cho Android/\allowbreak{}iOS; trên Web dùng \code{sqflite\_\allowbreak{}common\_\allowbreak{}ffi\_\allowbreak{}web} (SQLite biên dịch WebAssembly). Nhóm không thiết kế bảng chuẩn hóa nhiều cột mà dùng mô hình \textbf{document store}: mỗi collection là một bảng hai cột \code{id TEXT PRIMARY KEY, data TEXT} chứa model mã hóa JSON. Ưu điểm: thêm trường vào model không cần migration cột, giao diện lưu trữ chỉ có 4 hàm (\code{readAll}, \code{put}, \code{delete}, \code{close}) nên khi test có thể thay bằng bản lưu trong bộ nhớ, sau này cũng có thể thay bằng cloud mà không phải sửa các tầng trên. Nhược điểm: không truy vấn/\allowbreak{}lọc bằng SQL theo trường; toàn bộ collection được nạp vào bộ nhớ.
+SQLite là CSDL quan hệ nhúng, lưu trong một file trong vùng riêng của ứng dụng, hỗ trợ transaction. Package \code{sqflite} cung cấp API bất đồng bộ cho Android/\allowbreak{}iOS; trên Web dùng \code{sqflite\_\allowbreak{}common\_\allowbreak{}ffi\_\allowbreak{}web} (SQLite biên dịch WebAssembly). Nhóm không thiết kế bảng chuẩn hóa nhiều cột mà dùng mô hình \textbf{document store}: mỗi collection là một bảng hai cột \code{id TEXT PRIMARY KEY, data TEXT} chứa model mã hóa JSON. Ưu điểm: thêm trường vào model không cần migration cột, giao diện lưu trữ chỉ có 4 hàm (\code{readAll}, \code{put}, \code{delete}, \code{close}) nên khi test có thể thay bằng bản lưu trong bộ nhớ, sau này cũng có thể thay bằng cloud mà không phải sửa các tầng trên. Nhược điểm: không truy vấn/\allowbreak{}lọc bằng SQL theo trường; toàn bộ collection được nạp vào bộ nhớ.
 
 \section{Tích hợp Android: Notification, MethodChannel, quyền hệ thống}
 \begin{itemize}
-\item \textbf{Notification: }\code{flutter\_\allowbreak{}local\_\allowbreak{}notifications} [6] lên lịch thông báo theo múi giờ (\code{timezone}), hỗ trợ action button (Done, Snooze, Skip, Add task, Save note) và RemoteInput để nhập văn bản ngay trên thông báo. Action chạy trong một background isolate, kể cả khi app không mở.
-\item \textbf{Exact alarm và khởi động lại: }Android 12+ cần \code{SCHEDULE\_\allowbreak{}EXACT\_\allowbreak{}ALARM}/\allowbreak{}\code{USE\_\allowbreak{}EXACT\_\allowbreak{}ALARM} [8]; Android 13+ cần \code{POST\_\allowbreak{}NOTIFICATIONS} [9]. Android xóa các alarm khi khởi động lại; receiver \code{ScheduledNotificationBootReceiver} của \code{flutter\_\allowbreak{}local\_\allowbreak{}notifications} đặt lại reminder, còn \code{BootReceiver.\allowbreak{}kt} của ứng dụng tạo lại các kênh notification.
-\item \textbf{MethodChannel: }kênh gọi hàm giữa Dart và Kotlin [4]. Dự án dùng các kênh \code{supercalendar/\allowbreak{}system\_\allowbreak{}calendar} (đọc CalendarContract [7]), \code{supercalendar/\allowbreak{}wallpaper} (WallpaperManager [10]), \code{supercalendar/\allowbreak{}auto\_\allowbreak{}wallpaper}, \code{supercalendar/\allowbreak{}daily\_\allowbreak{}wallpaper\_\allowbreak{}worker} (JobScheduler [11]), \code{supercalendar/\allowbreak{}app\_\allowbreak{}settings}, \code{supercalendar/\allowbreak{}lock\_\allowbreak{}notification} (dựng notification màn hình khóa có ô tick).
+\item \textbf{Notification: }\code{flutter\_\allowbreak{}local\_\allowbreak{}notifications} lên lịch thông báo theo múi giờ (\code{timezone}), hỗ trợ action button (Done, Snooze, Skip, Add task, Save note) và RemoteInput để nhập văn bản ngay trên thông báo. Action chạy trong một background isolate, kể cả khi app không mở.
+\item \textbf{Exact alarm và khởi động lại: }Android 12+ cần \code{SCHEDULE\_\allowbreak{}EXACT\_\allowbreak{}ALARM}/\allowbreak{}\code{USE\_\allowbreak{}EXACT\_\allowbreak{}ALARM}; Android 13+ cần \code{POST\_\allowbreak{}NOTIFICATIONS}. Android xóa các alarm khi khởi động lại; receiver \code{ScheduledNotificationBootReceiver} của \code{flutter\_\allowbreak{}local\_\allowbreak{}notifications} đặt lại reminder, còn \code{BootReceiver.\allowbreak{}kt} của ứng dụng tạo lại các kênh notification.
+\item \textbf{MethodChannel: }kênh gọi hàm giữa Dart và Kotlin [3]. Dự án dùng các kênh \code{supercalendar/\allowbreak{}system\_\allowbreak{}calendar} (đọc CalendarContract), \code{supercalendar/\allowbreak{}wallpaper} (WallpaperManager), \code{supercalendar/\allowbreak{}auto\_\allowbreak{}wallpaper}, \code{supercalendar/\allowbreak{}daily\_\allowbreak{}wallpaper\_\allowbreak{}worker} (JobScheduler), \code{supercalendar/\allowbreak{}app\_\allowbreak{}settings}, \code{supercalendar/\allowbreak{}lock\_\allowbreak{}notification} (dựng notification màn hình khóa có ô tick).
 \item \textbf{Quyền theo nguyên tắc tối thiểu: }chỉ xin quyền khi người dùng bật tính năng; ứng dụng không thu thập PIN/\allowbreak{}mật khẩu, việc mở khóa dựa vào cơ chế của Android (BR-14).
 \end{itemize}
 \section{Firebase Authentication}
-Firebase Authentication cung cấp đăng nhập bằng Google mà không cần tự xây server [12]. Dự án khởi tạo Firebase sau khi planner đã chạy (\code{firebase\_\allowbreak{}bootstrap.\allowbreak{}dart}), nên lỗi Firebase không chặn ứng dụng; có thể tắt bằng \code{--dart-define=USE\_\allowbreak{}FIREBASE=false}. Thẻ Google account trong Settings hỗ trợ đăng nhập, khôi phục phiên và đăng xuất; nhóm đã đăng nhập thành công trên Android, Web (Chrome) và iPhone. Tài khoản Google chỉ dùng để xác thực: dữ liệu planner và trạng thái VIP vẫn lưu cục bộ, chưa gắn với tài khoản.
+Firebase Authentication cung cấp đăng nhập bằng Google mà không cần tự xây server [1]. Dự án khởi tạo Firebase sau khi planner đã chạy (\code{firebase\_\allowbreak{}bootstrap.\allowbreak{}dart}), nên lỗi Firebase không chặn ứng dụng; có thể tắt bằng \code{--dart-define=USE\_\allowbreak{}FIREBASE=false}. Thẻ Google account trong Settings hỗ trợ đăng nhập, khôi phục phiên và đăng xuất; nhóm đã đăng nhập thành công trên Android, Web (Chrome) và iPhone. Tài khoản Google chỉ dùng để xác thực: dữ liệu planner và trạng thái VIP vẫn lưu cục bộ, chưa gắn với tài khoản.
 
 \section{Các chuẩn và công cụ liên quan}
 \begin{itemize}
-\item \textbf{ISO 8601} [15]: tuần bắt đầu Thứ Hai và cách đánh số tuần (BR-15, AC-12).
-\item \textbf{RFC 5545 (iCalendar RRULE)} [14]: chuỗi quy tắc lặp của Event/\allowbreak{}Habit (\code{repeatRule}), ví dụ \code{FREQ=DAILY} (mỗi ngày), \code{FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR} (các ngày trong tuần), \code{UNTIL=} (lặp đến ngày); ứng dụng hỗ trợ \code{FREQ}, \code{BYDAY}, \code{UNTIL}.
-\item \textbf{Git/\allowbreak{}GitHub, Pull Request, GitHub Actions} [16]: quản lý mã nguồn và CI (\code{.\allowbreak{}github/\allowbreak{}workflows/\allowbreak{}checks.\allowbreak{}yml}, \code{dart.\allowbreak{}yml}, \code{mobile-release.\allowbreak{}yml}).
+\item \textbf{ISO 8601}: tuần bắt đầu Thứ Hai và cách đánh số tuần (BR-15, AC-12).
+\item \textbf{RFC 5545 (iCalendar RRULE)}: chuỗi quy tắc lặp của Event/\allowbreak{}Habit (\code{repeatRule}), ví dụ \code{FREQ=DAILY} (mỗi ngày), \code{FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR} (các ngày trong tuần), \code{UNTIL=} (lặp đến ngày); ứng dụng hỗ trợ \code{FREQ}, \code{BYDAY}, \code{UNTIL}.
+\item \textbf{Git/\allowbreak{}GitHub, Pull Request, GitHub Actions}: quản lý mã nguồn và CI (\code{.\allowbreak{}github/\allowbreak{}workflows/\allowbreak{}checks.\allowbreak{}yml}, \code{dart.\allowbreak{}yml}, \code{mobile-release.\allowbreak{}yml}).
 \item \textbf{Figma}: thiết kế giao diện (file SuperCalendar trên Figma); ảnh export lưu trong thư mục \code{design/\allowbreak{}}.
 \item \textbf{flutter\_\allowbreak{}test, flutter\_\allowbreak{}lints}: kiểm thử tự động và quy tắc lint (\code{analysis\_\allowbreak{}options.\allowbreak{}yaml}).
 \end{itemize}
@@ -1146,36 +1146,14 @@ Nhóm đã xây dựng Prototype SuperCalendar bằng Flutter với các nhóm c
 \end{itemize}
 \chapter*{TÀI LIỆU THAM KHẢO}
 \addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
-[1] Flutter documentation – \url{https://docs.flutter.dev}
+[1] Google, \textit{Firebase documentation}: Add Firebase to your Flutter app – \url{https://firebase.google.com/docs/flutter/setup}; Firebase Authentication – \url{https://firebase.google.com/docs/auth/flutter/start}; Federated identity and social sign-in – \url{https://firebase.google.com/docs/auth/flutter/federated-auth}
 
-[2] Dart documentation – \url{https://dart.dev/guides}
+[2] Google, \textit{Material Design 3} – \url{https://m3.material.io}
 
-[3] Simple app state management (Flutter) – \url{https://docs.flutter.dev/data-and-backend/state-mgmt/simple}
+[3] Kodeco Team, \textit{Flutter Apprentice: Learn to Build Cross-Platform Apps}, Kodeco Inc.
 
-[4] Write platform-specific code with platform channels (Flutter) – \url{https://docs.flutter.dev/platform-integration/platform-channels}
+[4] ThS. Trương Quang Tuấn, \textit{Bài giảng môn Lập trình thiết bị di động}, Trường Đại học Giao thông vận tải Thành phố Hồ Chí Minh.
 
-[5] sqflite (pub.dev) – \url{https://pub.dev/packages/sqflite}
-
-[6] flutter\_\allowbreak{}local\_\allowbreak{}notifications (pub.dev) – \url{https://pub.dev/packages/flutter_local_notifications}
-
-[7] Calendar provider overview (Android Developers) – \url{https://developer.android.com/identity/providers/calendar-provider}
-
-[8] Schedule alarms (Android Developers) – \url{https://developer.android.com/develop/background-work/services/alarms/schedule}
-
-[9] Notification runtime permission (Android Developers) – \url{https://developer.android.com/develop/ui/views/notifications/notification-permission}
-
-[10] WallpaperManager (Android Developers) – \url{https://developer.android.com/reference/android/app/WallpaperManager}
-
-[11] JobScheduler (Android Developers) – \url{https://developer.android.com/reference/android/app/job/JobScheduler}
-
-[12] Federated identity and social sign-in (Firebase) – \url{https://firebase.google.com/docs/auth/flutter/federated-auth}
-
-[13] Material Design – \url{https://m3.material.io}
-
-[14] RFC 5545: Internet Calendaring and Scheduling Core Object Specification (iCalendar) – \url{https://www.rfc-editor.org/rfc/rfc5545}
-
-[15] ISO 8601-1:2019 – Date and time — Representations for information interchange
-
-[16] GitHub Actions documentation – \url{https://docs.github.com/actions}
+[5] Google, \textit{Google Calendar Help} (Trợ giúp về Lịch Google) – \url{https://support.google.com/calendar}
 
 \end{document}
